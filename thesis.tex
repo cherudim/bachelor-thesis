@@ -9,23 +9,23 @@
 \begin{document}
 	\maketitle
 
-	\tableofcontents
-
-	\chapter{Abstract}
+	\chapter*{Abstract}
 
 		Servers and services are subject to load from usage at different, often predictable, times. This thesis aims to provide the foundation to create a system to collect load data and make predictions for when the load will be high, in order to help System Administrators schedule resources and prevent outages.
 
-	\section{Keywords}
+	\section*{Keywords}
 	
 	\begin{itemize}
+		\item{\bf{Server}} - 
+		\item{\bf{Service}} - 
 		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.
 	\end{itemize}
+
+	\tableofcontents
 
 	\chapter{Introduction}
 	
 	\chapter{Problem and goals}
-
-	\section{Problem}
 	
 		There are a lot of data a serveradministrator can fetch from his or her server, but there is no easy way to use or understand this data, all you get are different kinds of numbers
 	
@@ -33,13 +33,19 @@
 	
 		The goal of this research is to make server load data easy to view and understand for serveradministrators and to give a prediction, from the collected serverdata, of how the load on the server will be in the near future.
 
+	\section{Expectations}
+
+		
+
 	\section{Limitations}
 
 		For this thesis we have chosen to limit us to the collection and prediction of a HTTP service. We will also only construct the data collector, and then run the collected data through existing data processing tools.
 
-	\chapter{Method}
+	\section{Ethical}
 
-	\section{Method}
+		Conserve power
+
+	\chapter{Method}
 		
 		Serverdata from Webhallens servers will be collected and prepared to a format that may be run through a data processing tool. This data will then be presented to the user in a format that is easy understand for a human.
 
