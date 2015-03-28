@@ -2,7 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 
-\title{Server load prediction for httpserver}
+\title{ \\ How to predict load on servers and services}
 \author{Marcus Hambraeus - marcus.hambraeus@gmail.com \\ Edward Hambraeus - edward.hambraeus@gmail.com}
 \date{2015-03-25}
 
@@ -13,11 +13,13 @@
 
 		Servers and services are subject to load from usage at different, often predictable, times. This thesis aims to provide the foundation to create a system to collect load data and make predictions for when the load will be high, in order to help System Administrators schedule resources and prevent outages.
 
-	\section*{Keywords}
+	\section*{Core conepts}
 	
 	\begin{itemize}
-		\item{\bf{Server}} - 
-		\item{\bf{Service}} - 
+		\item{\bf{Cluster}} - A cluster is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
+		\item{\bf{Internet of Things}} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure. 
+		\item{\bf{Server}} - A machine (physical or virtual) that can run one or more services.
+		\item{\bf{Service}} - A service is a process run by one or more servers, which is used by users (people) or other services. 
 		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.
 	\end{itemize}
 
@@ -25,6 +27,10 @@
 
 	\chapter{Introduction}
 	
+		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. The incresed reliance on these services makes keeping them available at all times are becoming more critical than ever. Services are run by servers, and should these go down the service will become unavailable, and anything dependant the service will be unable to function.
+
+		There are a lot of ways to improve the uptime of a service. One common thing to do is to distribute the service over several servers, so that if one goes offline the service will still be accessible via the remaining servers. This can be achieved either via load-balancing, where a separate set of servers distribute incoming requests between the working servers, or by using a clustering techinque that internally handles when servers go online or offline.
+
 	\chapter{Problem and goals}
 	
 		There are a lot of data a serveradministrator can fetch from his or her server, but there is no easy way to use or understand this data, all you get are different kinds of numbers
