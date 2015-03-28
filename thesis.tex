@@ -6,9 +6,10 @@
 \author{Marcus Hambraeus - marcus.hambraeus@gmail.com \\ Edward Hambraeus - edward.hambraeus@gmail.com}
 \date{2015-03-25}
 
-\begin{document}
-	\maketitle
+\usepackage[backend=biber]{biblatex}
+\addbibresource{references.bib}
 
+\begin{document}
 	\chapter*{Abstract}
 
 		Servers and services are subject to load from usage at different, often predictable, times. This thesis aims to provide the foundation to create a system to collect load data and make predictions for when the load will be high, in order to help System Administrators schedule resources and prevent outages.
@@ -20,7 +21,7 @@
 		\item{\bf{Internet of Things}} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure. 
 		\item{\bf{Server}} - A machine (physical or virtual) that can run one or more services.
 		\item{\bf{Service}} - A service is a process run by one or more servers, which is used by users (people) or other services. 
-		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.
+		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.\cite{Kopka:99}
 	\end{itemize}
 
 	\tableofcontents
@@ -64,5 +65,7 @@
 	\section{Significance}
 
 	\chapter{References}
+
+	\printbibliography
 
 \end{document}
