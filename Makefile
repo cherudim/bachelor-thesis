@@ -4,4 +4,4 @@ all:
 	pdflatex thesis.tex
 
 clean:
-	rm thesis.aux thesis.bbl thesis.bcf thesis.log thesis.pdf thesis.run.xml thesis.toc
+	rm thesis.aux thesis.bbl thesis.blg thesis.bcf thesis.log thesis.pdf thesis.run.xml thesis.toc

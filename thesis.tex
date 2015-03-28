@@ -21,14 +21,17 @@
 		\item{\bf{Internet of Things}} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure. 
 		\item{\bf{Server}} - A machine (physical or virtual) that can run one or more services.
 		\item{\bf{Service}} - A service is a process run by one or more servers, which is used by users (people) or other services. 
-		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.\cite{Kopka:99}
+		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.
 	\end{itemize}
 
 	\tableofcontents
 
 	\chapter{Introduction}
 	
-		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. The incresed reliance on these services makes keeping them available at all times are becoming more critical than ever. Services are run by servers, and should these go down the service will become unavailable, and anything dependant the service will be unable to function.
+		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of\cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
+
+
+		The incresed reliance on these services makes keeping them available at all times are becoming more critical than ever. Services are run by servers, and should these go down the service will become unavailable, and anything dependant the service will be unable to function.
 
 		There are a lot of ways to improve the uptime of a service. One common thing to do is to distribute the service over several servers, so that if one goes offline the service will still be accessible via the remaining servers. This can be achieved either via load-balancing, where a separate set of servers distribute incoming requests between the working servers, or by using a clustering techinque that internally handles when servers go online or offline.
 
