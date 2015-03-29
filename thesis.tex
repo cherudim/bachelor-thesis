@@ -50,19 +50,17 @@
 
 	\chapter{Problem and goals}
 	
-		As a System Administrator you have to maintain the uptime for both the server and the server services. Sometimes this means to add a new server to share the work, the hard part is to know when it is needed to insert a new server to prevent downtime due to high load or even remove one due to low load on the servers. 
+		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools to collect and show a servers load history, and also to monitor closer to real time, but few or none to give a prognosis for the near future.
 
-		There are many ways to collect data from your servers about load, but most of these only store it for historical purposes, like seeing how the load on your service has changed over time or diagnosing a failure.  
+		Without this, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
 
-		The System Administrator have access to all his or her servers data, such as how many accesses have been made one day, but have no way to predict future load on the server(-s) from this data.
-	
 	\section{Research question}
 
-		Is it possible to create a prediction of future load on a server from the servers historical load?
+		Investigate the feasibility of predicting future load on a service based on historical data.
 
 	\section{Goal}
 	
-		The goal of this thesis is to use serverdata to build a profile over the load the server have been experiencing and to use the same data together with data of eventual coming events, such as releases, to predict the load on the server in the near future.
+		The goal of this thesis is to collect and analyze data from a set of servers, create a load profile based on this data, and also take into account events that could have affected the load during this period, and use this profile to estimate load for the given servers in the near future.
 
 	\section{Expectations}
 
@@ -72,7 +70,13 @@
 
 	\section{Limitations}
 
-		For this thesis we have chosen to limit us to the collection and prediction of a HTTP service. We will also only construct the data collector, and then run the collected data through existing data processing tools.
+		For this thesis we have chosen to limit us to the collection and prediction of a HTTP service, and we will collect data from an e-commerce platform. We will also only construct the data collector, and then run the collected data through existing data processing tools.
+
+	\section{Extensibility}
+
+		Since we have limited our scope heavily, there are a lot of different values that would be interesting to collect. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
+
+		In order to make the data and predictions more accessible, some sort of frontend should be created which display a visualization of the information.
 
 	\section{Ethical}
 
@@ -80,11 +84,7 @@
 
 	\chapter{Method}
 		
-		Firstly data from a server will be extracted and formated by our program, then this data will both be compressed into a profile of historical load on the server and run through a external data processing tool to find patterns in load history to make a prediction of the load the server might experience in the near future.
-		
-		The data to be extracted and used are historical data of the load experience from the server and relevant events, such as releasedates.
-
-		Both the profile and the prediction could then be added to a GUI to enable it to be as easily viewed by a System Administrator as possible.
+		We will collect data from servers during an extended period of time, and after that visualize the data in order to get an overview and also account for events that could have affected the load during this time. After that, we will process the data through an analyzing software and use the result to make predictions for the load on the service in the near future.
 
 	\chapter{Results}
 
