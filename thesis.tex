@@ -40,11 +40,12 @@
 	\section{Core concepts}
 	
 	\begin{itemize}
-		\item{\bf{Cluster}} - A cluster is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
-		\item{\bf{Internet of Things}} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure. 
-		\item{\bf{Server}} - A machine (physical or virtual) that can run one or more services.
-		\item{\bf{Service}} - A service is a process run by one or more servers, which is used by users (people) or other services. 
-		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.
+		\item A \emph{Cluster} is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
+		\item The \emph{Internet of Things} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure.
+		\item \emph{Load balancing} is a technique where you put your servers behind a load distributing software, which distributes incoming requests between the servers according to a selected algorithm.
+		\item A \emph{Server} is machine (physical or virtual) that can run one or more services.
+		\item A \emph{Service} service is a process run by one or more servers, which is used by users (people) or other services.
+		\item A \emph{System Administrator} is a person who work with servers and maintaining uptime for services run by these.
 	\end{itemize}
 
 	\chapter{Problem and goals}
@@ -57,11 +58,13 @@
 	
 	\section{Goal}
 	
-		The goal of this thesis is to use serverdata to build a profile over the load the server have been experiencing and to use the same data together with data of eventual coming events, such as releases, to predict the load on the server in the near future. 
+		The goal of this thesis is to use serverdata to build a profile over the load the server have been experiencing and to use the same data together with data of eventual coming events, such as releases, to predict the load on the server in the near future.
 
 	\section{Expectations}
 
-		
+		Depending on what platform the service is hosted on, auto-scaling might be available already, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
+
+		By giving System Administrators access to load predictions based on historical data we hope to enable them to react to changes in load before they happen. For cloud-based services, this would mean that instances could be started so that they are available when needed, and shut down when not, which would keep costs down. For self-hosted servers it could serve as an indicator for when another server should be added, and could also be used to determine if one or more servers could be kept shut down during low load. 
 
 	\section{Limitations}
 
@@ -69,7 +72,7 @@
 
 	\section{Ethical}
 
-		Conserve power
+		The ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead.
 
 	\chapter{Method}
 		
@@ -83,6 +86,8 @@
 	\section{Consequences}
 	
 	\section{Significance}
+
+	\backmatter
 
 	\printbibliography
 
