@@ -56,6 +56,10 @@
 
 		The System Administrator have access to all his or her servers data, such as how many accesses have been made one day, but have no way to predict future load on the server(-s) from this data.
 	
+	\section{Research question}
+
+		Is it possible to create a prediction of future load on a server from the servers historical load?
+
 	\section{Goal}
 	
 		The goal of this thesis is to use serverdata to build a profile over the load the server have been experiencing and to use the same data together with data of eventual coming events, such as releases, to predict the load on the server in the near future.
@@ -77,6 +81,9 @@
 	\chapter{Method}
 		
 		Firstly data from a server will be extracted and formated by our program, then this data will both be compressed into a profile of historical load on the server and run through a external data processing tool to find patterns in load history to make a prediction of the load the server might experience in the near future.
+		
+		The data to be extracted and used are historical data of the load experience from the server and relevant events, such as releasedates.
+
 		Both the profile and the prediction could then be added to a GUI to enable it to be as easily viewed by a System Administrator as possible.
 
 	\chapter{Results}
