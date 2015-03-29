@@ -1,20 +1,43 @@
-\documentclass[a4paper,10px,twoside]{report}
+\documentclass[12pt,a4,twoside,openright]{book}
 
+\usepackage[swedish,english]{babel}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{ThesisSU}
+\usepackage{mathptmx}
 
-\title{Keep services available \\ A study in how to predict load on servers and services}
-\author{Marcus Hambraeus - marcus.hambraeus@gmail.com \\ Edward Hambraeus - edward.hambraeus@gmail.com}
-\date{2015-03-25}
+\ifpdf
+   \usepackage[pdftex]{graphicx}
+  \else
+    \usepackage[dvips]{graphicx}
+\fi
+
+\usepackage[colorlinks=true, urlcolor=black, pagecolor=black,linkcolor=black, citecolor=black, filecolor=black, menucolor=black, pdfpagelayout=TwoColumnRight, pdfstartview=FitH, plainpages=false, pdfpagelabels]{hyperref}
 
 \usepackage[backend=biber]{biblatex}
 \addbibresource{references.bib}
 
+\input{bibinfo.tex}
+
 \begin{document}
-	\chapter*{Abstract}
+	\frontmatterDSV
 
-		Servers and services are subject to load from usage at different, often predictable, times. This thesis aims to provide the foundation to create a system to collect load data and make predictions for when the load will be high, in order to help System Administrators schedule resources and prevent outages.
+	\tableofcontents
 
-	\section*{Core concepts}
+	\chapter{Introduction}
+	
+		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of\cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
+
+		The trend points upwards, smart systems and services become more commonplace every day. The incresed reliance on these services makes keeping them available at all times more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependant on the service unable to function.
+
+		There are many ways to improve uptime and reliability for services today, but most revolve around adding more servers and performance than you need, so that you can handle load spikes or a machine breaking without the service becoming overloaded or going down entirely.
+
+		With cloud hosting becoming more popular, the ability to tailor your server instances to your needs has improved greatly, but now every bit of added memory or CPU cycles cost money, usually per hour, which makes it even more desireable to not use more than you need. Some of these hosting providers provide means to auto-scale your service when the need arises\cite{Amazon:2015:AutoScale}, but this is done as a reactive meassure, and not a proactive one, meaning it will increase the capacity, usually by starting up additional server instances, when certain thresholds are exceeded. The issue with this is that it takes time to start new instances, and during this time the service will be slow or even unaccessible, or the spike might even be over when the instance has started up.
+
+		We propose that the load on a service often follows a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
+
+	\section{Core concepts}
 	
 	\begin{itemize}
 		\item{\bf{Cluster}} - A cluster is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
@@ -24,23 +47,13 @@
 		\item{\bf{System Administrator}} - Person who work with servers and maintaining uptime for services run by these.
 	\end{itemize}
 
-	\tableofcontents
-
-	\chapter{Introduction}
-	
-		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of\cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
-
-		The trend points upwards, smart systems and services become more commonplace every day. The incresed reliance on these services makes keeping them available at all times are becoming more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependant on the service unable to function.
-
-		There are many ways to improve uptime and reliability for services today, but most revolve around adding more servers and performance than you need, so that you can handle load spikes or a machine breaking without the service becoming overloaded or going down entirely.
-
-		With cloud hosting becoming more popular, the ability to tailor your server instances to your needs has improved greatly, but now every bit of added memory or CPU cycles cost money, usually per hour, which makes it even more desireable to not use more than you need. Some of these hosting providers provide means to auto-scale your service when the need arises\cite{Amazon:2015:AutoScale}, but this is done as a reactive meassure, and not a proactive one, meaning it will increase the capacity, usually by starting up additional server instances, when certain thresholds are exceeded. The issue with this is that it takes time to start new instances, and during this time the service will be slow or even unaccessible, or the spike might even be over when the instance has started up.
-
-		We propose that the load on a service often follows a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
-
 	\chapter{Problem and goals}
 	
-		As a System Administrator you have to maintain the uptime for both the server and the server services. Sometimes this means to add a new server to share the work, the hard part is to know when it is needed to insert a new server to prevent downtime due to high load or even remove one due to low load on the servers. The System Administrator have access to all his or her servers data, such as how many accesses have been made one day, but have no way to predict future load on the server(-s) from this data.
+		As a System Administrator you have to maintain the uptime for both the server and the server services. Sometimes this means to add a new server to share the work, the hard part is to know when it is needed to insert a new server to prevent downtime due to high load or even remove one due to low load on the servers. 
+
+		There are many ways to collect data from your servers about load, but most of these only store it for historical purposes, like seeing how the load on your service has changed over time or diagnosing a failure.  
+
+		The System Administrator have access to all his or her servers data, such as how many accesses have been made one day, but have no way to predict future load on the server(-s) from this data.
 	
 	\section{Goal}
 	
@@ -71,5 +84,7 @@
 	\section{Significance}
 
 	\printbibliography
+
+	\finalpageDSV
 
 \end{document}
