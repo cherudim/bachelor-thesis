@@ -1,0 +1,22 @@
+Introduktion - vetenskaplig förankring (prior work/research)
+
+Smalna ner reserach question
+
+Slå ihop research question och goal
+
+Research Question:
+Undersöka genom att titta på gammal belastnings-data om det går att förutsäga framtida last för en e-handels-plattform genom maskininlärning
+
+Expectation - inte på resultatet, utan på förväntningarna på arbetet. Fri från förutfattade meningar. Förväntningen är att vi ska få ett resultat
+
+Extensibility / Future work
+
+Ethical - Diskutera andra aspekter, för att visa att vi tänkt på dem. Insamling av data, inkräktar det på personlig integritet?
+
+Metod - diskutera alternativa metoder och varför vi valt det vi gjort.
+
+Resonera mera!
+
+Tidsplan:
+
+Bryt ner mer, SCRUM, varje task ska inte ta mer än en dag. Checklistor i scipro.
