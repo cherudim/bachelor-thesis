@@ -35,7 +35,11 @@
 
 		With cloud hosting becoming more popular, the ability to tailor your server instances to your needs has improved greatly, but now every bit of added memory or CPU cycles cost money, usually per hour, which makes it even more desireable to not use more than you need. Some of these hosting providers provide means to auto-scale your service when the need arises\cite{Amazon:2015:AutoScale}, but this is done as a reactive meassure, and not a proactive one, meaning it will increase the capacity, usually by starting up additional server instances, when certain thresholds are exceeded. The issue with this is that it takes time to start new instances, and during this time the service will be slow or even unaccessible, or the spike might even be over when the instance has started up.
 
-		We propose that the load on a service often follows a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
+		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools to collect and show a servers load history, and also to monitor closer to real time, but few or none to give a prognosis for the near future.
+
+		Without this, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
+
+		As the load on a service might follow a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
 
 	\section{Core concepts}
 	
@@ -50,9 +54,7 @@
 
 	\chapter{Problem and goals}
 	
-		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools to collect and show a servers load history, and also to monitor closer to real time, but few or none to give a prognosis for the near future.
-
-		Without this, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
+	\section{Problem}
 
 	\section{Research question}
 
