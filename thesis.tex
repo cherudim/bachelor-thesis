@@ -45,9 +45,9 @@
 
 	\section{Previous works}
 
-		Andreolini and Casolaris' paper ``Load prediction models in web-based systems''\cite{andreolini2006load} addresses the issue of future resource load under real-time constraints, their method to accomplish this is to fistly create a loadtracker to measure the resource load on a Server by analysing the resource measures, after this the loadtrackers data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
+		Andreolini and Casolaris' paper ``Load prediction models in web-based systems''\cite{andreolini2006load} addresses the issue of future resource load under real-time constraints, their method to accomplish this is to fistly create a loadtracker to measure the resource load on a Server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures'', after this the loadtrackers data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
 
-		The two greatest differences between this thesis and Andreolini and Casolaris' paper are that this thesis will not create predictions during run-time, but rather once a day, and that this thesis will make use of a machine learning tool, RapidMiner, to analyse the collected data.
+		Two mayor differences between this thesis and Andreolini and Casolaris' paper are that this thesis will not create predictions during run-time, but rather once a day, and that this thesis will make use of a machine learning tool, RapidMiner, to analyse the collected data.
 
 
 	\section{Core concepts}
@@ -77,7 +77,9 @@
 
 	\section{Expectations}
 
-		By giving System Administrators access to load predictions based on historical data we hope to enable them to react to changes in load before they happen. For cloud-based services, this would mean that instances could be started so that they are available when needed, and shut down when not, which would keep costs down. For self-hosted servers it could serve as an indicator for when another server should be added, and could also be used to determine if one or more servers could be kept shut down during low load. 
+		By collecting the servers loaddata (see section ``Data collection'') and running said data through a machine learning tool we expect to get some kind of result, either the tool will find some kind of pattern in the load or it will not. If it does find a pattern it may be assumed that it can be used to make a prediction of the load on the server in the future. Which would enable proactive actions to loadchanges.
+
+		***By giving System Administrators access to load predictions based on historical data we hope to enable them to react to changes in load before they happen. For cloud-based services, this would mean that instances could be started so that they are available when needed, and shut down when not, which would keep costs down. For self-hosted servers it could serve as an indicator for when another server should be added, and could also be used to determine if one or more servers could be kept shut down during low load. 
 
 	\section{Limitations}
 
