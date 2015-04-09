@@ -27,6 +27,8 @@
 
 	\chapter{Introduction}
 	
+	\section{Background}
+
 		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of\cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
 
 		The trend points upwards, smart systems and services become more commonplace every day. The incresed reliance on these services makes keeping them available at all times more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependant on the service unable to function.
@@ -35,11 +37,11 @@
 
 		With cloud hosting becoming more popular, the ability to tailor your server instances to your needs has improved greatly, but now every bit of added memory or CPU cycles cost money, usually per hour, which makes it even more desireable to not use more than you need. 
 
+		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools available for collecting and storing a lot of different data about a server, but this information is mainly used when trying to deduce what caused an outage or slowdown, and not so much about trying to foresee issues. One other method available today are monitoring tools, which run tests agains servers in real-time and will send out alerts when values cross set thresholds, but these kinds of systems are only really usefull for reacting to issues, not preventing them.
+
 		Depending on what platform the service is hosted on, auto-scaling might be available already\cite{Amazon:2015:AutoScale}, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform, which leads to that during this time the service will be slow or even unaccessible, or the spike might even be over when the pratfor has finished scaling up. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
 
-		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools to collect and show a servers load history, and also to monitor closer to real time, but few or none to give a prognosis for the near future.
-
-		Without this, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
+		Without predictions, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
 
 		As the load on a service might follow a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
 
@@ -65,17 +67,11 @@
 	
 	\section{Problem statement}
 
-		As explained in the introduction, System Administrators have to always be ready to add a server when the load increases and fix any servers that goes down. If the Administrator is not prepared these actions might start or even finish much later than plausible. With a prediction once a day, the Administrator can prepare these actons before they are needed and thus prevent long downtime on the servers services.
-
-		***There does not exist any tool for System Administrators that give a prediction on future load or suggestion on adding or removing additional servers.
+		Predicting load for servers and services is a difficult task, and there are a lack of tools to help out with the predictions.
 
 	\section{Research question}
 
 		Investigate whether or not it is possible to predict future load on a service by analyzing the services historical load data with machine learning software.
-
-	\section{Goal}
-	
-		The goal of this thesis is to collect and analyze data from a set of servers, create a load profile based on this data, and also take into account events that could have affected the load during this period, and use this profile to estimate load for the given servers in the near future.
 
 	\section{Expectations}
 
@@ -89,15 +85,17 @@
 
 	\section{Extensibility}
 
-		Since we have limited our scope heavily, there are a lot of different values that would be interesting to collect. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
+		Since we have limited our scope heavily, there are several thing that could be extended upon to provide better predictions and make the results more accessible.
+
+		We have chosen to limit ourselves to collecting data about HTTP accesses for this thesis, but there are several other resources that would be interesting to look at in a real-world scenario. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
 
 		In order to make the data and predictions more accessible, some sort of frontend should be created which display a visualization of the information.
 
 	\section{Ethical}
 
-		Data collection is often met with skeptisism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since we only look at time and number of accesses, and discard information about IP and what part of the site that was accessed. This will also remove most, if not all, posibilities of discriminations since we have no way of tracing the data to an individual or area.
+		Data collection is often met with skeptisism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
 
-		The ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead.
+		Furthermore, the ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power cosumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
 
 	\chapter{Method}
 		
