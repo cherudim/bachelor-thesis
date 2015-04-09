@@ -6,6 +6,12 @@
 \usepackage{helvet}
 \usepackage{ThesisSU}
 \usepackage{mathptmx}
+\usepackage{listings}
+\usepackage{color}
+
+\lstdefinestyle{customc}{
+  basicstyle=\footnotesize\ttfamily
+}
 
 \ifpdf
    \usepackage[pdftex]{graphicx}
@@ -118,6 +124,10 @@
 	\subsection{Alternative approaces}
 
 		Due to one of the core decisions in this thesis is to make use of machine learning in the prediction process, a lot of alternative approaches was ruled out, like manually analyzing the data. Furthermore, there are a lot of different tools that we could make use of, but decided to go with the tool recommended to us. 
+
+	\section{Application of research method}
+
+	\lstinputlisting[language=PHP, style=customc]{logparser.php}
 
 	\chapter{Results}
 
