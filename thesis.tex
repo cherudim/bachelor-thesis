@@ -83,8 +83,6 @@
 
 		By analyzing collected load data from our servers (see ``Data collection''), we expect to find out whether or not it is possible to use machine learning to predict upcoming load on the servers, or if the data is too unpredictable for the software to figure out a pattern from. If a pattern is indeed detected, it would still have to be evaluted to see if it makes sense for the service analyzed.
 
-		***By giving System Administrators access to load predictions based on historical data we hope to enable them to react to changes in load before they happen. For cloud-based services, this would mean that instances could be started so that they are available when needed, and shut down when not, which would keep costs down. For self-hosted servers it could serve as an indicator for when another server should be added, and could also be used to determine if one or more servers could be kept shut down during low load. 
-
 	\section{Limitations}
 
 		For this thesis we have chosen to limit us to the collection and prediction of a HTTP service, and we will collect data from an e-commerce platform. We will also only construct the data collector, and then run the collected data through and existing machine learning tool called RapidMiner.
@@ -106,6 +104,11 @@
 	\chapter{Method}
 		
 	\section{Choice of research method}
+
+		As this thesis will check for patterns in serverload it will need Quantitative data of all accesses made to the server. To accomplish this we have chosen to make use off Documented accesslogs from the servers. 
+		One ther mean to get Quantitative data would be Observations, but that would not give as precise data as Documents do and would also not be able to give data from before the observations start.
+
+		When enough data is collected Quantitative data analyzis methods will be applied to prepare the data for the analyzis, the data will be formated to Nominal data categorized by accesstime and frequency, and then run this data through an analyzis tool to check for any patterns. 
 
 	\section{Data collection}
 
