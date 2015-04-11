@@ -107,8 +107,7 @@
 
 		As this thesis will check for patterns in serverload it will need Quantitative data of all accesses made to the server. To accomplish this we have chosen to make use off Documented accesslogs from the servers. 
 		One ther mean to get Quantitative data would be Observations, but that would not give as precise data as Documents do and would also not be able to give data from before the observations start.
-
-		When enough data is collected Quantitative data analyzis methods will be applied to prepare the data for the analyzis, the data will be formated to Nominal data categorized by accesstime and frequency, and then run this data through an analyzis tool to check for any patterns. 
+		When enough data is collected Quantitative data analyzis methods will be applied to prepare the data for the analyzis, the data will be formated to Nominal data categorized by accesstime and frequency, and then run this data through an analyzis tool to check for any patterns. \cite{denscombe2010good}
 
 	\section{Data collection}
 
@@ -132,7 +131,10 @@
 
 	\section{Application of research method}
 
-	\lstinputlisting[language=PHP, style=customc]{logparser.php}
+		The collected accesslogs will be run through this formating program which will convert the data to Nominal data and remove any unrelevant data, such as the IPs responsible for each access:
+		\lstinputlisting[language=PHP, style=customc]{logparser.php}
+
+		This Nominal data will then be run through and analyzed by RapidMiner. The result from this analyzis will tell us if there are any patterns in the data that may be used to predict future load.
 
 	\chapter{Results}
 
