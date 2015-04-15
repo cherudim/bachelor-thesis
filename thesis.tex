@@ -51,13 +51,6 @@
 
 		As the load on a service might follow a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
 
-	\section{Previous works}
-
-		Andreolini and Casolaris' paper ``Load prediction models in web-based systems''\cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analyzing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
-
-		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating wether it is possible to ``teach'' software how to make these predictions.
-
-
 	\section{Core concepts}
 	
 	\begin{itemize}
@@ -69,13 +62,11 @@
 		\item A \emph{System Administrator} is a person who work with servers and maintaining uptime for services run by these.
 	\end{itemize}
 
-	\chapter{Problem and goals}
-	
 	\section{Problem statement}
 
-		Predicting load for servers and services is a difficult task, and there are a lack of tools to help out with the predictions.
+		The problem this thesis addresses is predicting load for servers and services.
 
-		***The problem this thesis addresses it that predicting load for servers and services is a difficult task, and there are a lack of tools to help out with the predictions.
+		This is motivated by the fact that, as shown in the introduction, predicting load is a difficult task, and there are a lack of tools to help out with the predictions.
 
 	\section{Research question}
 
@@ -87,21 +78,19 @@
 
 	\section{Limitations}
 
-		For this thesis we have chosen to limit us to the collection and prediction of a HTTP service, and we will collect data from an e-commerce platform. We will also only construct the data collector, and then run the collected data through and existing machine learning tool called RapidMiner.
+		For this thesis we have chosen to look at a single service, an e-commerce platform, and only look at the HTTP load for this service. We will also not construct the machine learning software, but rather use existing software to do the analysis. We will use RapidMiner for this, and not evaluate other software.
 
 	\section{Extensibility}
 
-		Since we have limited our scope heavily, there are several thing that could be extended upon to provide better predictions and make the results more accessible.
+		Since we have limited our scope heavily, there are several thing that could be extended upon to provide better predictions.
 
 		We have chosen to limit ourselves to collecting data about HTTP accesses for this thesis, but there are several other resources that would be interesting to look at in a real-world scenario. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
 
-		In order to make the data and predictions more accessible, some sort of frontend should be created which display a visualization of the information.
+	\section{Scientific base}
 
-	\section{Ethical}
+		Andreolini and Casolaris' paper ``Load prediction models in web-based systems''\cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analyzing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
 
-		Data collection is often met with skeptisism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
-
-		Furthermore, the ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power cosumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
+		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating wether it is possible to ``teach'' software how to make these predictions.
 
 	\chapter{Method}
 		
@@ -141,6 +130,16 @@
 		\lstinputlisting[language=PHP, style=customc]{logparser.php}
 
 		This Nominal data will then be run through and analyzed by RapidMiner. The result from this analyzis will tell us if there are any patterns in the data that may be used to predict future load.
+
+	\section{Ethical}
+
+	\subsection{Privacy and discrimination}
+
+		Data collection is often met with skeptisism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
+
+	\subsection{Environmental}
+
+		Furthermore, the ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power cosumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
 
 	\chapter{Results}
 
