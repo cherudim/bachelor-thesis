@@ -1,0 +1,25 @@
+Slå ihop kap 1 & 2, alt döpa om kap2 till research
+
+Previous works -> Scientific base. Bör komma någån gång efter vår forskningsfråga, förslagsvis efter Extensibility
+
+Problem Statement -> Problem: "prediction of load for servers and services", kort och koncist. Lägg till ett nytt stycke som tar upp andra hälften av nuvarande mening
+
+Limitations - data through ->an<- existing
+	Understryka att vi endast kommer kolla på ett system. Vänd på första meningen.
+	We will also not construct an machine learning tool, but rather use an existing one, RapidMiner, and not look at other alternative software.
+
+Extensibility
+	Orelevant för forskningen med frontend och accessibility.
+
+Ethical
+	Bör kanske vara i metod-sektionen
+	Dela upp i underrubruker, t.ex "Privacy & discrimination" och "Environmental"
+
+Choice of research method
+	dela upp i udnerrubriker, chosen och alternative. Behåll strukturen Data Colletion och Data Analyzis, förtydliga styckesindelningen. Lägg till fancy ord i dessa stycken.
+
+Application of method
+	Mer som ett recept, så vem som helst kan återskapa vår forskning. Dela upp liksom beskrivningen av metoden.
+
+Opponering
+	
