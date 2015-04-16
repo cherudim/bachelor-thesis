@@ -96,40 +96,36 @@
 		
 	\section{Choice of research method}
 
-		As this thesis will check for patterns in serverload it will need Quantitative data. To accomplish this we could make use off Documented\cite{denscombe2010good} accesslogs from the servers to get data dated before our collection started. 
-		
-		One other mean to get Quantitative data would be Observations\cite{denscombe2010good}, but that would not give as precise data as Documents do and would also not be able to give data from before the observations start. 
-		
-		With more data available it will be easier to check for possible patterns, thus Documets are the preferable collection method in our case.
+		As this thesis will check for patterns in server load it will need Quantitative data. To accomplish this we could make use off Documented access logs from the servers to get data dated before our collection started. 
 
-		When enough data is collected Quantitative data analyzis methods will be applied to prepare the data for the analyzis, the data will be formated to Nominal data categorized by accesstime and frequency, and then run this data through an analyzis tool to check for possible patterns. \cite{denscombe2010good}
+		When enough data is collected it will be formated to prepare the data for the analysis, it will be formated to Nominal data categorized by accesstime, and then run this data through an analysis tool to check for possible patterns. \cite{denscombe2010good}
 
-	\section{Data collection}
+	\section{Alternative research methods}
+
+		A Qualitative approach on our research question would not yield data compatible with a machine learning tool to detect patterns. A large set of data is needed for it to be possible to detect any pattern.
+
+		For the Quantitative approach we could use Observations, but since we have access to historical access logs in the form of Documents, we would get less data from this approach than the one chosen for this thesis. Yet again, more data is crucial to detect patterns.
+	
+		Both Questionnaires and Interviews will not be applicable since the servers can not answer questions. These could be targetet at System Administrators instead, but the data collected this way would be biased by the persons opinions and experiences. \cite{denscombe2010good}
+
+	\section{Application of research method}
+
+	\subsection{Data collection}
 
 		The first part of our research is to collect load data from our set of servers. For this step we will construct an application that will analyze the access logs produced by a HTTP server and convert the data extracted from these into a format that we can analyze and make predictions from in the next step. The output will be a comma-separated file containing timestamp and the number of accesses for that period.
 
 		We will keep the sample rate as precise as possible, and web servers usually specify each access with timestamps that go all the way down to seconds, giving us a 1s sample rate. This enables us to see sudden extreme shifts in accesses, which might be beneficial for the end result to normalize away.
 
-	\subsection{Alternative approaces}
-
-		Instead of using an existing web application with natural, ``real'' load, it might be easier to verify the results if we used artificial load on a controlled environment instead. The reason we did not chose this approach is that real-world-data would be much more diverse and unpredictable, which would help verify if our approach is effective in predicting load.
-
-		The decision of limiting us to one specific website will also have an impact on the width of application for our results.
-
-	\section{Data analyzis}
+	\subsection{Data analysis}
 
 		After we have collected the data from our servers it needs to be analyzed to actually be useful. For this part we have chosen to use a tool called RapidMiner, suggested to us by Henrik Boström, professor at DSV. This software is tailored to predictive analysis and contains many different tools to analyze and visualize the data produced.
 
-	\subsection{Alternative approaces}
 
-		Due to one of the core decisions in this thesis is to make use of machine learning in the prediction process, a lot of alternative approaches was ruled out, like manually analyzing the data. Furthermore, there are a lot of different tools that we could make use of, but decided to go with the tool recommended to us. 
-
-	\section{Application of research method}
 
 		The collected accesslogs will be run through this formating program which will convert the data to Nominal data and remove any unrelevant data, such as the IPs responsible for each access:
 		\lstinputlisting[language=PHP, style=customc]{logparser.php}
 
-		This Nominal data will then be run through and analyzed by RapidMiner. The result from this analyzis will tell us if there are any patterns in the data that may be used to predict future load.
+		This Nominal data will then be run through and analyzed by RapidMiner. The result from this analysis will tell us if there are any patterns in the data that may be used to predict future load.
 
 	\section{Ethical}
 
