@@ -37,15 +37,15 @@
 
 		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of\cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
 
-		The trend points upwards, smart systems and services become more commonplace every day. The incresed reliance on these services makes keeping them available at all times more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependant on the service unable to function.
+		The trend points upwards, smart systems and services become more commonplace every day. The increased reliance on these services makes keeping them available at all times more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependant on the service unable to function.
 
 		There are many ways to improve uptime and reliability for services today, but most revolve around adding more servers and performance than you need, so that you can handle load spikes or a machine breaking without the service becoming overloaded or going down entirely.
 
-		With cloud hosting becoming more popular, the ability to tailor your server instances to your needs has improved greatly, but now every bit of added memory or CPU cycles cost money, usually per hour, which makes it even more desireable to not use more than you need. 
+		With cloud hosting becoming more popular, the ability to tailor your server instances to your needs has improved greatly, but now every bit of added memory or CPU cycles cost money, usually per hour, which makes it even more desirable to not use more than you need. 
 
-		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools available for collecting and storing a lot of different data about a server, but this information is mainly used when trying to deduce what caused an outage or slowdown, and not so much about trying to foresee issues. One other method available today are monitoring tools, which run tests agains servers in real-time and will send out alerts when values cross set thresholds, but these kinds of systems are only really usefull for reacting to issues, not preventing them.
+		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools available for collecting and storing a lot of different data about a server, but this information is mainly used when trying to deduce what caused an outage or slowdown, and not so much about trying to foresee issues. One other method available today are monitoring tools, which run tests against servers in real-time and will send out alerts when values cross set thresholds, but these kinds of systems are only really useful for reacting to issues, not preventing them.
 
-		Depending on what platform the service is hosted on, auto-scaling might be available already\cite{Amazon:2015:AutoScale}, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform, which leads to that during this time the service will be slow or even unaccessible, or the spike might even be over when the pratfor has finished scaling up. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
+		Depending on what platform the service is hosted on, auto-scaling might be available already\cite{Amazon:2015:AutoScale}, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform, which leads to that during this time the service will be slow or even unaccessible, or the spike might even be over when the platform has finished scaling up. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
 
 		Without predictions, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
 
@@ -74,7 +74,7 @@
 
 	\section{Expectations}
 
-		By analysing collected load data from our servers (see ``Data collection''), we expect to find out whether or not it is possible to use machine learning to predict upcoming load on the servers, or if the data is too unpredictable for the software to figure out a pattern from. If a pattern is indeed detected, it would still have to be evaluted to see if it makes sense for the service analysed.
+		By analysing collected load data from our servers (see ``Data collection''), we expect to find out whether or not it is possible to use machine learning to predict upcoming load on the servers, or if the data is too unpredictable for the software to figure out a pattern from. If a pattern is indeed detected, it would still have to be evaluated to see if it makes sense for the service analysed.
 
 	\section{Limitations}
 
@@ -90,9 +90,9 @@
 
 		Andreolini and Casolaris' paper ``Load prediction models in web-based systems''\cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
 
-		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating wether it is possible to ``teach'' software how to make these predictions.
+		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating whether it is possible to ``teach'' software how to make these predictions.
 
-		Shuping and Changzhens paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression''\cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression(SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into sevral signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. This papers conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy futher. 
+		Shuping and Changzhens paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression''\cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression(SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. This papers conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 
 	\chapter{Method}
 
@@ -106,7 +106,7 @@
 
 	\subsubsection{Alternative research strategy}
 
-		Instead of doing a Case Study, a broader Survey might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfill, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
+		Instead of doing a Case Study, a broader Survey might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
 
 		Instead of looking at a live, ``real-world'' service, we could perform Experiments where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
 
@@ -114,19 +114,19 @@
 
 	\subsubsection{Chosen data collection method}
 
-		In the data collection phase, we will collect Quantitive data by parsing Documented access logs from the services web servers, and formatting the extracted data in Nominal form, categroized by access time. The sample rate will be 1s, in order to get an as accurate data set as possible to process in the analysis phase.
+		In the data collection phase, we will collect Quantitative data by parsing Documented access logs from the services web servers, and formatting the extracted data in Nominal form, categorized by access time. The sample rate will be 1s, in order to get an as accurate data set as possible to process in the analysis phase.
 
 	\subsubsection{Alternative data collection methods}
 
-		Our initual thought was to use an Observation approaach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
+		Our initial thought was to use an Observation approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
 
-		Both Questionnaires and Interviews are not applicable to this type of research, since we are not interested in the oppinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
+		Both Questionnaires and Interviews are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
 
 	\subsection{Data analysis}
 
 	\subsubsection{Chosen data analysis method}
 
-		When enough data is collected it will be formated to prepare the data for the analysis, it will be formated to Nominal data categorized by accesstime, and then run this data through an analysis tool to check for possible patterns. \cite{denscombe2010good}
+		When enough data is collected it will be formatted to prepare the data for the analysis, it will be formatted to Nominal data categorized by accesstime, and then run this data through an analysis tool to check for possible patterns. \cite{denscombe2010good}
 
 	\section{Alternative data analysis methods}
 
@@ -134,7 +134,7 @@
 
 		For the Quantitative approach we could use Observations, but since we have access to historical access logs in the form of Documents, we would get less data from this approach than the one chosen for this thesis. Yet again, more data is crucial to detect patterns.
 	
-		Both Questionnaires and Interviews will not be applicable since the servers can not answer questions. These could be targetet at System Administrators instead, but the data collected this way would be biased by the persons opinions and experiences. \cite{denscombe2010good}
+		Both Questionnaires and Interviews will not be applicable since the servers can not answer questions. These could be targeted at System Administrators instead, but the data collected this way would be biased by the persons opinions and experiences. \cite{denscombe2010good}
 
 	\section{Application of research method}
 
@@ -150,7 +150,7 @@
 
 
 
-		The collected accesslogs will be run through this formating program which will convert the data to Nominal data and remove any unrelevant data, such as the IPs responsible for each access:
+		The collected accesslogs will be run through this formatting program which will convert the data to Nominal data and remove any unrelevant data, such as the IPs responsible for each access:
 		\lstinputlisting[language=PHP, style=customc]{logparser.php}
 
 		This Nominal data will then be run through and analysed by RapidMiner. The result from this analysis will tell us if there are any patterns in the data that may be used to predict future load.
@@ -159,11 +159,11 @@
 
 	\subsection{Privacy and discrimination}
 
-		Data collection is often met with skeptisism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
+		Data collection is often met with scepticism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
 
 	\subsection{Environmental}
 
-		Furthermore, the ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power cosumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
+		Furthermore, the ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power consumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
 
 	\chapter{Results}
 
