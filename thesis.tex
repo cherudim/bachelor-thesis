@@ -126,15 +126,25 @@
 
 	\subsubsection{Chosen data analysis method}
 
-		When enough data is collected it will be formatted to prepare the data for the analysis, it will be formatted to Nominal data categorized by accesstime, and then run this data through an analysis tool to check for possible patterns. \cite{denscombe2010good}
+		When the data collection has ended, we will process the Quantitative data through a machine learning tool in order to see if it can detect any patterns form the data and use those to predict future load on the service. If the software produces a prediction, we will still have to evaluate whether or not the prediction seems valid or not.
 
-	\section{Alternative data analysis methods}
+	\subsubsection{Alternative data analysis methods}
 
 		A Qualitative approach on our research question would not yield data compatible with a machine learning tool to detect patterns. A large set of data is needed for it to be possible to detect any pattern.
 
 		For the Quantitative approach we could use Observations, but since we have access to historical access logs in the form of Documents, we would get less data from this approach than the one chosen for this thesis. Yet again, more data is crucial to detect patterns.
 	
 		Both Questionnaires and Interviews will not be applicable since the servers can not answer questions. These could be targeted at System Administrators instead, but the data collected this way would be biased by the persons opinions and experiences. \cite{denscombe2010good}
+
+	\subsection{Ethical considerations}
+
+	\subsubsection{Privacy and discrimination}
+
+		Data collection is often met with skeptisism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
+
+	\subsubsection{Environmental}
+
+		Furthermore, the ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power cosumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
 
 	\section{Application of research method}
 
@@ -154,16 +164,6 @@
 		\lstinputlisting[language=PHP, style=customc]{logparser.php}
 
 		This Nominal data will then be run through and analysed by RapidMiner. The result from this analysis will tell us if there are any patterns in the data that may be used to predict future load.
-
-	\section{Ethical}
-
-	\subsection{Privacy and discrimination}
-
-		Data collection is often met with scepticism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
-
-	\subsection{Environmental}
-
-		Furthermore, the ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power consumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
 
 	\chapter{Results}
 
