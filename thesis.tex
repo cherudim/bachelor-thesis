@@ -36,7 +36,7 @@
 	
 	\section{Background}
 
-		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of\cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
+		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of \cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
 
 		The trend points upwards, smart systems and services become more commonplace every day. The increased reliance on these services makes keeping them available at all times more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependant on the service unable to function.
 
@@ -46,7 +46,7 @@
 
 		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools available for collecting and storing a lot of different data about a server, but this information is mainly used when trying to deduce what caused an outage or slowdown, and not so much about trying to foresee issues. One other method available today are monitoring tools, which run tests against servers in real-time and will send out alerts when values cross set thresholds, but these kinds of systems are only really useful for reacting to issues, not preventing them.
 
-		Depending on what platform the service is hosted on, auto-scaling might be available already\cite{Amazon:2015:AutoScale}, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform, which leads to that during this time the service will be slow or even unaccessible, or the spike might even be over when the platform has finished scaling up. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
+		Depending on what platform the service is hosted on, auto-scaling might be available already \cite{Amazon:2015:AutoScale}, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform, which leads to that during this time the service will be slow or even unaccessible, or the spike might even be over when the platform has finished scaling up. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
 
 		Without predictions, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
 
@@ -58,8 +58,8 @@
 		\item A \emph{Cluster} is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
 		\item The \emph{Internet of Things} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure.
 		\item \emph{Load balancing} is a technique where you put your servers behind a load distributing software, which distributes incoming requests between the servers according to a selected algorithm.
-		\item A \emph{Server} is machine (physical or virtual) that can run one or more services.
-		\item A \emph{Service} service is a process run by one or more servers, which is used by users (people) or other services.
+		\item A \emph{Server} is a machine (physical or virtual) that can run one or more services.
+		\item A \emph{Service} is a process run by one or more servers, which is used by users (people) or other services.
 		\item A \emph{System Administrator} is a person who work with servers and maintaining uptime for services run by these.
 	\end{itemize}
 
@@ -67,7 +67,7 @@
 
 		The problem this thesis addresses is prediction of load for servers and services.
 
-		This is motivated by the fact that, as shown in the introduction, predicting load is a difficult task, and there are a lack of tools to help out with the predictions.
+		This is motivated by the fact that, as shown in the introduction, predicting load is a difficult task, and there is a lack of tools to help out with the predictions.
 
 	\section{Research question}
 
@@ -89,11 +89,11 @@
 
 	\section{Scientific base}
 
-		Andreolini and Casolaris' paper ``Load prediction models in web-based systems''\cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
+		Andreolini and Casolaris' paper ``Load prediction models in web-based systems'' \cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
 
 		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating whether it is possible to ``teach'' software how to make these predictions.
 
-		Shuping and Changzhens paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression''\cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression(SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. This papers conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
+		Shuping and Changzhens paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression(SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. This papers conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 
 	\chapter{Method}
 
@@ -105,7 +105,7 @@
 
 		For this thesis we will perform a Case Study, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect Empirical data from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
 
-	\subsubsection{Alternative research strategy}
+	\subsubsection{Alternative research strategies}
 
 		Instead of doing a Case Study, a broader Survey might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
 
@@ -141,13 +141,13 @@
 
 	\subsubsection{Environmental}
 
-		The ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption\cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power consumption worldwide was just shy of 20000TWh in 2011\cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
+		The ability to predict how much capacity one needs gives the possibility to increase and reduce it according to these predictions, which would help keep costs down and conserve power, since the backup capacity usually kept available could be shut down when not needed instead. Data centers worldwide account for about 1.1 to 1.5 percent of the worlds power consumption \cite{Koomey:2011:DataCenterEnergy} and it is expected to keep growing at a steady rate. The power consumption worldwide was just shy of 20000 TWh in 2011 \cite{Enerdata:2014:WorldEnergy}, which means there was somewhere around 200-300 TWh consumed by data centers. By lowering the amount of ``hot'' spare capacity it would be possible to make a noticeable difference in the total consumption.
 
 	\section{Application of research method}
 
 	\subsection{Data collection}
 
-		The firt phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each file, parses each line and outputs the processed data into a comma-separated file, only containing timestamps and the number of accesses for each timestamp.
+		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each file, parses each line and outputs the processed data into a comma-separated file, only containing timestamps and the number of accesses for each timestamp.
 
 		\lstinputlisting[language=PHP, style=customc]{logparser.php}
 
@@ -157,7 +157,7 @@
 
 	\subsection{Data analysis}
 
-		When the data collection phase is completed, we will process the collected data through RapidMiner. The software will then visaulize what it gathered from the input, and provides a lot of different options for how to visualize it.
+		When the data collection phase is completed, we will process the collected data through RapidMiner. The software will then visualize what it gathered from the input, and provides a lot of different options for how to visualize it.
 
 	\chapter{Results}
 
