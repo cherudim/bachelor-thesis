@@ -79,7 +79,7 @@
 
 	\section{Limitations}
 
-		For this thesis we have chosen to look at a single service, an e-commerce platform, and only look at the HTTP load for this service. We will also not construct the machine learning software, but rather use existing software to do the analysis. We will use RapidMiner for this, and not evaluate other software.
+		For this thesis we have chosen to look at a single service, an e-commerce platform, and only look at the HTTP load for this service. We will use an existing machine learning software, RapidMiner, to do the analysis and will not evaluate any other software
 
 	\section{Extensibility}
 
@@ -93,7 +93,7 @@
 
 		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating whether it is possible to ``teach'' software how to make these predictions.
 
-		Shuping and Changzhens paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression(SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. This papers conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
+		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression(SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 
 	\chapter{Method}
 
