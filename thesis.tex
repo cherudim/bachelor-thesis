@@ -6,6 +6,7 @@
 \usepackage{helvet}
 \usepackage{ThesisSU}
 \usepackage{mathptmx}
+\usepackage[toc,page]{appendix}
 
 \usepackage{listings}
 \usepackage{color}
@@ -81,12 +82,6 @@
 
 		For this thesis we have chosen to look at a single service, an e-commerce platform, and only look at the HTTP load for this service. We will use an existing machine learning software, RapidMiner, to do the analysis and will not evaluate any other software
 
-	\section{Extensibility}
-
-		Since we have limited our scope heavily, there are several thing that could be extended upon to provide better predictions.
-
-		We have chosen to limit ourselves to collecting data about HTTP accesses for this thesis, but there are several other resources that would be interesting to look at in a real-world scenario. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
-
 	\section{Scientific base}
 
 		Andreolini and Casolaris' paper ``Load prediction models in web-based systems'' \cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
@@ -105,35 +100,35 @@
 
 	\subsubsection{Chosen research strategy}
 
-		For this thesis we will perform a Case Study, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect Empirical data from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
+		For this thesis we will perform a \textbf{case study}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect \textbf{empirical data} from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
 
 	\subsubsection{Alternative research strategies}
 
-		Instead of doing a Case Study, a broader Survey might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
+		Instead of doing a case study, a broader \textbf{survey} might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
 
-		Instead of looking at a live, ``real-world'' service, we could perform Experiments where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
+		Instead of looking at a live, ``real-world'' service, we could perform \textbf{experiments} where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
 
 	\subsection{Data collection}
 
 	\subsubsection{Chosen data collection method}
 
-		In the data collection phase, we will collect Quantitative data by parsing Documented access logs from the services web servers, and formatting the extracted data in Nominal form, categorized by access time. The sample rate will be 1s, in order to get an as fine-grained data set as possible to process in the analysis phase.
+		In the data collection phase, we will collect \textbf{quantitative data} by parsing \textbf{documented} access logs from the services web servers, and formatting the extracted data in \textbf{nominal form}, categorized by access time. The sample rate will be 1s, in order to get an as fine-grained data set as possible to process in the analysis phase.
 
 	\subsubsection{Alternative data collection methods}
 
-		Our initial thought was to use an Observation approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
+		Our initial thought was to use an \textbf{observation} approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
 
-		Both Questionnaires and Interviews are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
+		Both \textbf{questionnaires} and \textbf{interviews} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
 
 	\subsection{Data analysis}
 
 	\subsubsection{Chosen data analysis method}
 
-		When the data collection has ended, we will process the Quantitative data through a machine learning tool in order to see if it can detect any patterns form the data and use those to predict future load on the service. If the software produces a prediction, we will still have to evaluate whether or not the prediction seems valid or not.
+		When the data collection has ended, we will process the quantitative data through a machine learning tool in order to see if it can detect any patterns form the data and use those to predict future load on the service. If the software produces a prediction, we will still have to evaluate whether or not the prediction seems valid or not.
 
 	\subsubsection{Alternative data analysis methods}
 
-		Since our research question specifically states that we want to see if machine learning is a valid tool to use for load prediction, we need Quantitative data for the software to process. If we would rather analyse the data manually or by some other method, Qualitative data might have been another option, but machine learning requires large data sets in order to learn about and understand relations in the data.
+		Since our research question specifically states that we want to see if machine learning is a valid tool to use for load prediction, we need quantitative data for the software to process. If we would rather analyse the data manually or by some other method, \textbf{qualitative data} might have been another option, but machine learning requires large data sets in order to learn about and understand relations in the data.
 
 	\subsection{Ethical considerations}
 
@@ -151,7 +146,7 @@
 
 		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each file, parses each line and outputs the processed data into a comma-separated file, only containing timestamps and the number of accesses for each timestamp.
 
-		\lstinputlisting[language=PHP, style=customc]{logparser.php}
+		
 
 		The above is our parser script (auth. note: unfinished). It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
 
@@ -171,9 +166,19 @@
 
 	\section{Further studies}
 
+		There are several other resources that would be interesting to look at in a real-world scenario besides HTTP load. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
+
 	\backmatter
 
 	\printbibliography
+
+	\begin{appendices}
+
+	\chapter{Appendix A - parser.php}
+
+	\lstinputlisting[language=PHP, style=customc]{parser.php}
+
+	\end{appendices}
 
 	\finalpageDSV
 
