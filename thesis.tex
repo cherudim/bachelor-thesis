@@ -59,6 +59,7 @@
 		\item A \emph{Cluster} is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
 		\item The \emph{Internet of Things} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure.
 		\item \emph{Load balancing} is a technique where you put your servers behind a load distributing software, which distributes incoming requests between the servers according to a selected algorithm.
+		\item A \emph{SaaS} is short for Software as a Service, which is a term for cloud based software provided over the internet, for example Facebook or Flickr.
 		\item A \emph{Server} is a machine (physical or virtual) that can run one or more services.
 		\item A \emph{Service} is a process run by one or more servers, which is used by users (people) or other services.
 		\item A \emph{System Administrator} is a person who work with servers and maintaining uptime for services run by these.
@@ -66,21 +67,21 @@
 
 	\section{Problem statement}
 
-		The problem this thesis addresses is prediction of load for servers and services.
+		The problem this thesis addresses is prediction of load for services.
 
 		This is motivated by the fact that, as shown in the introduction, predicting load is a difficult task, and there is a lack of tools to help out with the predictions.
 
 	\section{Research question}
 
-		Is it possible to predict future load on a service by analysing the services' historical load data with machine learning software?
+		The reserach question of this thesis is if it is possible to predict future load on a service by analysing its' historical load data with machine learning software.
 
 	\section{Expectations}
 
-		By analysing collected load data from our servers (see ``Data collection''), we expect to find out whether or not it is possible to use machine learning to predict upcoming load on the servers, or if the data is too unpredictable for the software to figure out a pattern from. If a pattern is indeed detected, it would still have to be evaluated to see if it makes sense for the service analysed.
+		By analysing collected load data from a service (see ``Data collection''), we expect to find out whether or not it is possible to use machine learning to predict upcoming load on the service, or if the data is too unpredictable for the software to figure out a pattern from. If a pattern is indeed detected, it would still have to be evaluated to see if it makes sense for the service analysed.
 
 	\section{Limitations}
 
-		For this thesis we have chosen to look at a single service, an e-commerce platform, and only look at the HTTP load for this service. We will use an existing machine learning software, RapidMiner, to do the analysis and will not evaluate any other software
+		For this thesis we have chosen to look at a single service, an e-commerce platform, and only look at the HTTP load for this service. We will use an existing machine learning software, RapidMiner, to do the analysis and will not evaluate any other software.
 
 	\section{Scientific base}
 
@@ -88,7 +89,7 @@
 
 		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating whether it is possible to ``teach'' software how to make these predictions.
 
-		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression(SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
+		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 		
 		In the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} written by Saripalli et al. they demonstrate the use of load prediction algorithms for cloud platforms. Firstly, they track the load, followed by load prediction, by using cubic spline Interpolation, and hotspot detection algorithm for sudden spikes. They speculate that these algorithms may, when integrated into the autonomic management framework of a cloud platform, be used to ensure that SaaS sessions, virtual desktops or VM pools are autonomically provisioned on demand, in an elastic manner. The result of their work where that there where indications that the algorithms were able to match representative SaaS load trends accurately, and that their approach is suitable to support different load decision systems on cloud platforms with highly variable trends in demand.
 
@@ -100,25 +101,25 @@
 
 	\subsubsection{Chosen research strategy}
 
-		For this thesis we will perform a \textbf{case study}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect \textbf{empirical data} from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
+		For this thesis we will perform a \textit{case study}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect \textit{empirical data} from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
 
 	\subsubsection{Alternative research strategies}
 
-		Instead of doing a case study, a broader \textbf{survey} might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
+		Instead of doing a case study, a broader \textit{survey} might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
 
-		Instead of looking at a live, ``real-world'' service, we could perform \textbf{experiments} where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
+		Instead of looking at a live, ``real-world'' service, we could perform \textit{experiments} where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
 
 	\subsection{Data collection}
 
 	\subsubsection{Chosen data collection method}
 
-		In the data collection phase, we will collect \textbf{quantitative data} by parsing \textbf{documented} access logs from the services web servers, and formatting the extracted data in \textbf{nominal form}, categorized by access time. The sample rate will be 1s, in order to get an as fine-grained data set as possible to process in the analysis phase.
+		In the data collection phase, we will collect \textit{quantitative data} by parsing \textit{documented} access logs from the services web servers, and formatting the extracted data in \textit{nominal form}, categorized by access time. The sample rate will be 1s, in order to get an as fine-grained data set as possible to process in the analysis phase.
 
 	\subsubsection{Alternative data collection methods}
 
-		Our initial thought was to use an \textbf{observation} approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
+		Our initial thought was to use an \textit{observation} approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
 
-		Both \textbf{questionnaires} and \textbf{interviews} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
+		Both \textit{questionnaires} and \textit{interviews} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
 
 	\subsection{Data analysis}
 
@@ -128,7 +129,7 @@
 
 	\subsubsection{Alternative data analysis methods}
 
-		Since our research question specifically states that we want to see if machine learning is a valid tool to use for load prediction, we need quantitative data for the software to process. If we would rather analyse the data manually or by some other method, \textbf{qualitative data} might have been another option, but machine learning requires large data sets in order to learn about and understand relations in the data.
+		Since our research question specifically states that we want to see if machine learning is a valid tool to use for load prediction, we need quantitative data for the software to process. If we would rather analyse the data manually or by some other method, \textit{qualitative data} might have been another option, but machine learning requires large data sets in order to learn about and understand relations in the data.
 
 	\subsection{Ethical considerations}
 
@@ -146,9 +147,7 @@
 
 		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each file, parses each line and outputs the processed data into a comma-separated file, only containing timestamps and the number of accesses for each timestamp.
 
-		
-
-		The above is our parser script (auth. note: unfinished). It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
+		Our parser script is included as Appendix A. It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
 
 		We will collect data periodically over a months time, in order to gather as much data as possible.
 

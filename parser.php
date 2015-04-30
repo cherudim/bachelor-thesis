@@ -1,6 +1,6 @@
 <?php
 
-	ini_set('memory_limit', '1G');
+	ini_set('memory_limit', '2G');
 
 	if(!$argv[1] || !$argv[2]) {
 		die('USAGE: parser.php DIRECTORY PATTERN');
@@ -42,8 +42,9 @@
 			error_log('  ' . $Object->getFilename() . '...');
 			while(($Line = fgets($fh))) {
 				$Temp = [];
-				if(preg_match("/[0-9]{1,2}\/[a-zA-Z]{3}\/[0-9]{4}\:[0-9]{1,2}\:[0-9]{1,2}\:[0-9]{1,2}\ \+[0-9]{4}/", $Line, $Temp)) {
-					$AccessArray[$Temp[0]]++;
+				if(preg_match("/([0-9]{1,2})\/([a-zA-Z]{3})\/([0-9]{4})\:([0-9]{1,2})\:([0-9]{1,2})\:([0-9]{1,2})\ \+([0-9]{4})/", $Line, $Temp)) {
+					$Date = new DateTime($Temp[0]);
+					$AccessArray[$Date->format('D, M d, Y H:i:s O')]++;
 				} 
 			}
 			fclose($fh);
