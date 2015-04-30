@@ -85,13 +85,23 @@
 
 	\section{Scientific base}
 
+	\subsection{Article: Load prediction models in web-based systems}
+	
 		Andreolini and Casolaris' paper ``Load prediction models in web-based systems'' \cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
 
 		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating whether it is possible to ``teach'' software how to make these predictions.
 
+	\subsection{Article: Server Load Prediction on Wavelet Packet and Support Vector Regression}
+		
 		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 		
+		One major difference between our thesis and the work of Shuping and Changzhen is that they use existing algorithms and combine them, while we will try to accomplish a result with machine learning software. Another difference is that their sample rate is 2s and we will have a sample rate of 1s.
+	
+	\subsection{Article: Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing}
+	
 		In the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} written by Saripalli et al. they demonstrate the use of load prediction algorithms for cloud platforms. Firstly, they track the load, followed by load prediction, by using cubic spline Interpolation, and hotspot detection algorithm for sudden spikes. They speculate that these algorithms may, when integrated into the autonomic management framework of a cloud platform, be used to ensure that SaaS sessions, virtual desktops or VM pools are autonomically provisioned on demand, in an elastic manner. The result of their work where that there where indications that the algorithms were able to match representative SaaS load trends accurately, and that their approach is suitable to support different load decision systems on cloud platforms with highly variable trends in demand.
+		
+		When comparing this article and our thesis at least one major difference can be found, like in the other articles the difference is that we will use machine learning software for our analysis instead of writing an analysis and prediction algorithm from scratch.
 
 	\chapter{Method}
 
