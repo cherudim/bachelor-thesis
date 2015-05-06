@@ -12,7 +12,10 @@
 \usepackage{color}
 
 \lstdefinestyle{customc}{
-  basicstyle=\footnotesize\ttfamily
+  basicstyle=\footnotesize\ttfamily,
+  breaklines=true,
+  tabsize=4,
+  showstringspaces=false
 }
 
 \ifpdf
@@ -93,13 +96,13 @@
 
 	\subsection{Article: Server Load Prediction on Wavelet Packet and Support Vector Regression}
 		
-		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with support regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
+		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with Support Vector Regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 		
 		One major difference between our thesis and the work of Shuping and Changzhen is that they use existing algorithms and combine them, while we will try to accomplish a result with machine learning software. Another difference is that their sample rate is 2s and we will have a sample rate of 1s.
 	
 	\subsection{Article: Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing}
 	
-		In the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} written by Saripalli et al. they demonstrate the use of load prediction algorithms for cloud platforms. Firstly, they track the load, followed by load prediction, by using cubic spline Interpolation, and hotspot detection algorithm for sudden spikes. They speculate that these algorithms may, when integrated into the autonomic management framework of a cloud platform, be used to ensure that SaaS sessions, virtual desktops or virtual machine(VM) pools are autonomically provisioned on demand, in an elastic manner. The result of their work where that there where indications that the algorithms were able to match representative SaaS load trends accurately, and that their approach is suitable to support different load decision systems on cloud platforms with highly variable trends in demand.
+		In the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} written by Saripalli et al. they demonstrate the use of load prediction algorithms for cloud platforms. Firstly, they track the load, followed by load prediction, by using cubic spline Interpolation, and hotspot detection algorithm for sudden spikes. They speculate that these algorithms may, when integrated into the autonomic management framework of a cloud platform, be used to ensure that SaaS sessions, virtual desktops or virtual machine (VM) pools are autonomically provisioned on demand, in an elastic manner. The result of their work where that there where indications that the algorithms were able to match representative SaaS load trends accurately, and that their approach is suitable to support different load decision systems on cloud platforms with highly variable trends in demand.
 		
 		When comparing this article and our thesis at least one major difference can be found, like in the other articles the difference is that we will use machine learning software for our analysis instead of writing an analysis and prediction algorithm from scratch.
 
@@ -123,7 +126,7 @@
 
 	\subsubsection{Chosen data collection method}
 
-		In the data collection phase, we will collect \textit{quantitative data} by parsing \textit{documented} access logs from the services web servers, and formatting the extracted data in \textit{nominal form}, categorized by access time. The sample rate will be 1s, in order to get an as fine-grained data set as possible to process in the analysis phase.
+		In the data collection phase, we will collect \textit{quantitative data} by parsing \textit{documented} access logs from the services web servers, and formatting the extracted data in \textit{nominal form}, categorized by access time. We will try and keep the sample rate as high as possible, hopefully down to 1s, in order to get an as fine-grained data set as possible to process in the analysis phase.
 
 	\subsubsection{Alternative data collection methods}
 
@@ -131,15 +134,19 @@
 
 		Both \textit{questionnaires} and \textit{interviews} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
 
-	\subsection{Data analysis}
+	\subsection{Data processing}
 
-	\subsubsection{Chosen data analysis method}
+	\subsubsection{Chosen data processing method}
 
-		When the data collection has ended, we will process the quantitative data through a machine learning tool in order to see if it can detect any patterns form the data and use those to predict future load on the service. If the software produces a prediction, we will still have to evaluate whether or not the prediction seems valid or not.
+		When the data collection has ended, we will process the quantitative data through a machine learning tool in order to see if it can produce a prediction model from the data set. The data will be split up into three different sections; \textit{training}, \textit{validation} and \textit{testing}. The first two sections will be used to produce and calibrate the model, and if a relevant model is produced the third section will be used in the next step to test the accuracy of it.
 
-	\subsubsection{Alternative data analysis methods}
+	\subsubsection{Alternative data processing methods}
 
 		Since our research question specifically states that we want to see if machine learning is a valid tool to use for load prediction, we need quantitative data for the software to process. If we would rather analyse the data manually or by some other method, \textit{qualitative data} might have been another option, but machine learning requires large data sets in order to learn about and understand relations in the data.
+
+	\subsection{Data analysis}
+
+		If RapidMiner is able to product predictions based on our data set, we have to evaluate the results. For that we will use the testing-section of our data set, run it through the model, and see how well it matches up.
 
 	\subsection{Ethical considerations}
 
@@ -159,15 +166,21 @@
 
 	\subsection{Data collection}
 
-		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each file, parses each line and outputs the processed data into a comma-separated file, only containing timestamps and the number of accesses for each timestamp.
+		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each accesslog-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurence and how many accesses that were made.
 
 		Our parser script is included as Appendix A. It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
 
-		We will collect data periodically over a months time, in order to gather as much data as possible.
+		We have access to about three months worth of access logs, and will parse all of these to get a sizeable data set for processing.
+
+	\subsection{Data processing}
+
+		When the data collection phase is completed, we will process the collected data through RapidMiner. First we have to design the analysis process and import our training set, and then use that data to generate a prediction model by running it through our designed process. When a model has been generated, we will calibrate it by running our validation set through the process.
+
+		(More details on the RapidMiner process when available)
 
 	\subsection{Data analysis}
 
-		When the data collection phase is completed, we will process the collected data through RapidMiner. The software will then visualize what it gathered from the input, and provides a lot of different options for how to visualize it.
+		If RapidMiner produced a valid prediction model, it is now time to test it. We will run our testing-set through the model, and see how well the predicted values matches the results in the set. This will give us a good image of how useful the generated model is in prediction the load for our service.
 
 	\chapter{Results}
 

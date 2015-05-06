@@ -2,49 +2,65 @@
 
 	ini_set('memory_limit', '2G');
 
+	// Read commandline arguments, first is the directory to search, second is the pattern to apply when looking for suitable files to parse.
 	if(!$argv[1] || !$argv[2]) {
 		die('USAGE: parser.php DIRECTORY PATTERN');
 	} elseif(!is_dir($argv[1])) {
 		die($argv[1] . ' is not a valid directory');
 	}
 
+	// Perform some string replacements to make the pattern into regexp understood by PHP
 	$argv[2] = str_replace('*', '(.*)', str_replace('.', '\.', $argv[2]));
 
 	$AccessArray = [];
-	$OldAccessArray = [];
-
-	if(file_exists("datafile.csv")) {
-		$fh = fopen("datafile.csv", "r");
-
-		error_log('Loading data into memory...');
-
-		while(($Line = fgetcsv($fh))) {
-			$OldAccessArray[$Line[0]] = $Line[1];
-		}
-		
-		fclose($fh);
-
-		error_log('Done!');
-	}
 
 	$Directory = new DirectoryIterator($argv[1]);
 
 	error_log('Parsing log files...');
 
+	// Loop each object in the directory
 	foreach($Directory as $Name => $Object) {
+
 		error_log('Checking "' . $Object->getFilename() . '" against "' . $argv[2] . '"');
+
+		// Check if the current object is a file, and of it matches our pattern
 		if($Object->isFile() && preg_match('#^' . $argv[2] . '$#', $Object->getFilename())) {
+
+			// Different open-commands depending on if the file is gzipped or not
 			if(preg_match('/.gz$/', $Object->getFilename())) {
 				$fh = gzopen($Object->getPathname(), 'r');
 			} else {
 				$fh = fopen($Object->getPathname(), 'r');
 			}
+
 			error_log('  ' . $Object->getFilename() . '...');
+
+			// Loop each line in the file
 			while(($Line = fgets($fh))) {
 				$Temp = [];
+
+				// Find the date from the line
 				if(preg_match("/([0-9]{1,2})\/([a-zA-Z]{3})\/([0-9]{4})\:([0-9]{1,2})\:([0-9]{1,2})\:([0-9]{1,2})\ \+([0-9]{4})/", $Line, $Temp)) {
-					$Date = new DateTime($Temp[0]);
-					$AccessArray[$Date->format('D, j M Y H:i:s O')]++;
+
+					// Construct a DateTime-object with minute-precision
+					$Date = new DateTime($Temp[1] . ' ' . $Temp[2] . ' ' . $Temp[3] . ' ' . $Temp[4] . ':' . $Temp[5] . ':00');
+
+					// Initialize this minutes values, only done once per minute
+					if(!isset($AccessArray[$Date->getTimestamp()])) {
+
+						$AccessArray[$Date->getTimestamp()] = array(
+							'date_time' => $Date->format('D, j M Y H:i:s O'), 
+							'weekday' => $Date->format('l'), 
+							'day_of_month' => $Date->format('d'), 
+							'period' => ($Date->format('H') < 22 && $Date->format('H') > 18 ? 'Evening' : ($Date->format('H') > 12 ? 'Afternoon' : ($Date->format('H') > 10 ? 'Forenoon' : ($Date->format('H') > 7 ? 'Morning' : 'Night')))),
+							'minute' => $Date->format('i'), 
+							'count' => 0,
+						);
+
+					}
+
+					// Increment the occurrance-counter
+					$AccessArray[$Date->getTimestamp()]['count']++;
 				} 
 			}
 			fclose($fh);
@@ -55,17 +71,17 @@
 
 	$fh = fopen("datafile.csv", "w");
 
-	error_log('Merging in new data...');
+	error_log('Sorting data...');
 
-	$AccessArray = array_merge($OldAccessArray, $AccessArray);
 	ksort($AccessArray);
 
 	error_log('Done!');
 
 	error_log('Saving data...');
 
-	foreach($AccessArray as $Key => $Value) {
-		fputcsv($fh, [$Key, $Value]);
+	// Save the data
+	foreach($AccessArray as $Key => $Values) {
+		fputcsv($fh, $Values);
 	}
 
 	fclose($fh);
