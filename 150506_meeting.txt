@@ -1,0 +1,19 @@
+Scientific base - Generell diskussion efteråt
+	1.7.1 - Load Prediction System - Egenskrivet eller existerande?
+	1.7.2 - Support _Vector_ Regression (SVR). Har de tagit algoritmer och byggt systemet, eller haar de ett färdigbyggt system? Referera antingen algoritmerna eller systemet, beroende på vad som fanns färdigt åt dem. Beskriv Wavelet och SVR mer utförligt för att hjälpa läsaren förstå dem?
+	1.7.3 - Mellanslag innan "(VM)"
+
+	TIllämpa etablerat system, medan de tidigare jobben är på algoritm-nivå. Inte hittat någon som försökt tillämpa existerande mjukvara för last-förutsägning.
+
+Application - Beskriv vad vi gjort löpande. Formatterat datat, RapidMiner etc. "Dagbok"
+	Är RapidMiner collection eller analyis? Var passar vår egen efter-analyis in? En tredje rubrik?
+	Learning Set vs Example Set
+
+Appendix - Radbrytningar, kommentarer
+
+Red ut collection och analysis i method så kan vi få feedback från senior forskare
+
+Data-format
+	Tidpunkt - Dela upp i Veckodag, datum i månaden, tidpunkt etc, istället för ett timestamp. Dela upp dygnet i perioder (natt, morgon, förmiddag, eftermiddag, kväll, sen kväll)
+
+Är 1s sample rate för hög? Är det relevant att veta varje sekunds belastning? Kan RapidMiner läsa ut saker som veckodagar ur en timestamp

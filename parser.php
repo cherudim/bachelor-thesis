@@ -44,7 +44,7 @@
 				$Temp = [];
 				if(preg_match("/([0-9]{1,2})\/([a-zA-Z]{3})\/([0-9]{4})\:([0-9]{1,2})\:([0-9]{1,2})\:([0-9]{1,2})\ \+([0-9]{4})/", $Line, $Temp)) {
 					$Date = new DateTime($Temp[0]);
-					$AccessArray[$Date->format('D, M d, Y H:i:s O')]++;
+					$AccessArray[$Date->format('D, j M Y H:i:s O')]++;
 				} 
 			}
 			fclose($fh);
