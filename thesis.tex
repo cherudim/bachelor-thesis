@@ -178,15 +178,27 @@
 
 	\subsection{Data processing}
 
-		When the data collection phase is completed, we will process the collected data through RapidMiner. First we have to design the analysis process and import our training set, and then use that data to generate a prediction model by running it through our designed process. When a model has been generated, we will calibrate it by running our validation set through the process.
+		Our training data will be processed with RapidMiner to create a classification model by running it through an \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications.
 
-		(More details on the RapidMiner process when available)
+		\begin{figure}[p]
+			\centering
+			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{svm_sample.png}
+			\caption{Example of an SVM scatterplot with dividing line. Source: WikiPedia}
+		\end{figure}
+
+		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM solves this by making use of kernel functions, which are pre-defined functions to project the data points in a higher dimension space, in the hope to improve the separability of the data points.
+
+		Our data however is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targetet class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
+
+		We designed the RapidMiner process so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series. 
 
 	\subsection{Data analysis}
 
-		If RapidMiner produced a valid prediction model, it is now time to test it. We will run our testing-set through the model, and see how well the predicted values matches the results in the set. This will give us a good image of how useful the generated model is in prediction the load for our service.
+		If RapidMiner succeeds in outputting a model based on our training data, we have to verify the validity and accuracy of the model. This is done by using our testing set, which is a set formatted the same way as the training set, but contains different periods. The actual accesses is then compared to the value predicted by the model, and we can then see if the predictions are approximately the same as the actual values, or if it is way off and therefore unsuitable as a prediction model.
 
 	\chapter{Results}
+
+		
 
 	\chapter{Conclusion}
 	
