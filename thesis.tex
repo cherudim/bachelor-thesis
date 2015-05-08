@@ -90,7 +90,7 @@
 
 	\subsection{Article: Load prediction models in web-based systems}
 	
-		Andreolini and Casolaris' paper ``Load prediction models in web-based systems'' \cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction system which creates, during run-time, a prediction of the load the server will be subjected to.
+		Andreolini and Casolaris' paper ``Load prediction models in web-based systems'' \cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction algorithm which creates, during run-time, a prediction of the load the server will be subjected to.
 
 		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating whether it is possible to ``teach'' software how to make these predictions.
 
@@ -102,10 +102,14 @@
 	
 	\subsection{Article: Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing}
 	
-		In the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} written by Saripalli et al. they demonstrate the use of load prediction algorithms for cloud platforms. Firstly, they track the load, followed by load prediction, by using cubic spline Interpolation, and hotspot detection algorithm for sudden spikes. They speculate that these algorithms may, when integrated into the autonomic management framework of a cloud platform, be used to ensure that SaaS sessions, virtual desktops or virtual machine (VM) pools are autonomically provisioned on demand, in an elastic manner. The result of their work where that there where indications that the algorithms were able to match representative SaaS load trends accurately, and that their approach is suitable to support different load decision systems on cloud platforms with highly variable trends in demand.
+		In the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} written by Saripalli et al. they demonstrate the use of load prediction algorithms for cloud platforms. Firstly, they track the load, this is followed by load prediction, by using cubic spline Interpolation, and a hotspot detection algorithm for sudden spikes. They speculate that these algorithms may, when integrated into the autonomic management framework of a cloud platform, be used to ensure that SaaS sessions, virtual desktops or virtual machine (VM) pools are autonomically provisioned on demand, in an elastic manner. The result of their work where that there where indications that the algorithms were able to match representative SaaS load trends accurately, and that their approach is suitable to support different load decision systems on cloud platforms with highly variable trends in demand.
 		
 		When comparing this article and our thesis at least one major difference can be found, like in the other articles the difference is that we will use machine learning software for our analysis instead of writing an analysis and prediction algorithm from scratch.
 
+	\subsection{Summary} 
+		
+		In this section we will summarize these articles, and our thesis stance to them. One thing common to all these articles are that none of them use machine learning software, instead they use algorithms, both ones made by themselves and existing. The third article is the only one with a specific algorithm for hotspot detection. Our thesis greatest difference from these articles are that we will use machine learning software and not create any personal algorithms for predictions. One other difference is that we will not make any predictions run-time, but rather once, or twice, a day.
+		
 	\chapter{Method}
 
 	\section{Choice of research methods}
