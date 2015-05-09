@@ -50,9 +50,12 @@
 
 						$AccessArray[$Date->getTimestamp()] = array(
 							'date_time' => $Date->format('D, j M Y H:i:s O'), 
-							'weekday' => $Date->format('l'), 
+							'weekday' => $Date->format('N'), 
 							'day_of_month' => $Date->format('d'), 
-							'period' => ($Date->format('H') < 22 && $Date->format('H') > 18 ? 'Evening' : ($Date->format('H') > 12 ? 'Afternoon' : ($Date->format('H') > 10 ? 'Forenoon' : ($Date->format('H') > 7 ? 'Morning' : 'Night')))),
+							'period' => ($Date->format('H') < 22 && $Date->format('H') > 18 ? 4 : ($Date->format('H') > 12 ? 3 : ($Date->format('H') > 10 ? 2 : ($Date->format('H') > 7 ? 1 : 0)))),
+							'year' => $Date->format('Y'),
+							'month' => $Date->format('n'), 
+							'hour' => $Date->format('G'), 
 							'minute' => $Date->format('i'), 
 							'count' => 0,
 						);

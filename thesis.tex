@@ -62,6 +62,7 @@
 		\item A \emph{Cluster} is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
 		\item The \emph{Internet of Things} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure.
 		\item \emph{Load balancing} is a technique where you put your servers behind a load distributing software, which distributes incoming requests between the servers according to a selected algorithm.
+		\item \emph{Machine learning} is the practice of using quantitative data to create models that can be used for predictions and decision-making based on inputted data.
 		\item A \emph{SaaS} is short for Software as a Service, which is a term for cloud based software provided over the internet, for example Facebook or Flickr.
 		\item A \emph{Server} is a machine (physical or virtual) that can run one or more services.
 		\item A \emph{Service} is a process run by one or more servers, which is used by users (people) or other services.
@@ -98,7 +99,7 @@
 		
 		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with Support Vector Regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 		
-		One major difference between our thesis and the work of Shuping and Changzhen is that they use existing algorithms and combine them, while we will try to accomplish a result with machine learning software. Another difference is that their sample rate is 2s and we will have a sample rate of 1s.
+		One major difference between our thesis and the work of Shuping and Changzhen is that they use existing algorithms and combine them, while we will try to accomplish a result with machine learning software. Another difference is that their sample rate is much more frequent than ours, with one sample every two seconds compared to one every minute.
 	
 	\subsection{Article: Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing}
 	
@@ -130,7 +131,7 @@
 
 	\subsubsection{Chosen data collection method}
 
-		In the data collection phase, we will collect \textit{quantitative data} by parsing \textit{documented} access logs from the services web servers, and formatting the extracted data in \textit{nominal form}, categorized by access time. We will try and keep the sample rate as high as possible, hopefully down to 1s, in order to get an as fine-grained data set as possible to process in the analysis phase.
+		In the data collection phase, we will collect \textit{quantitative data} by parsing \textit{documented} access logs from the services web servers, and formatting the extracted data in \textit{nominal form}, categorized by access time. We have decided to keep a rate of one sample per minute, in order to keep dataset sizes at a reasonable level while retaining the ability to make fine-grained predictions from the data.
 
 	\subsubsection{Alternative data collection methods}
 
@@ -142,7 +143,7 @@
 
 	\subsubsection{Chosen data processing method}
 
-		When the data collection has ended, we will process the quantitative data through a machine learning tool in order to see if it can produce a prediction model from the data set. The data will be split up into three different sections; \textit{training}, \textit{validation} and \textit{testing}. The first two sections will be used to produce and calibrate the model, and if a relevant model is produced the third section will be used in the next step to test the accuracy of it.
+		When the data collection has ended, we will process the quantitative data through a machine learning tool in order to see if it can produce a prediction model from the data set. We will use a software called RapidMiner, recommended to us by Henrik Boström, professor at DSV, for this step. The data will be split up into two sets; \textit{training} and \textit{testing}. The training set will be used to produce and calibrate the model, and if a relevant model is produced the testing set will be used in the next step to test the accuracy of the model. 
 
 	\subsubsection{Alternative data processing methods}
 
@@ -170,7 +171,7 @@
 
 	\subsection{Data collection}
 
-		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each accesslog-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurence and how many accesses that were made.
+		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each accesslog-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurence and how many accesses that were made. A number of values derived form the timestamp will also be included, for instance the day of the week and month, minute, hour and period of the day (morning, forenoon, afternoon, evening, night).
 
 		Our parser script is included as Appendix A. It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
 
@@ -180,7 +181,7 @@
 
 		Our training data will be processed with RapidMiner to create a classification model by running it through an \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications.
 
-		\begin{figure}[p]
+		\begin{figure}[h!]
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{svm_sample.png}
 			\caption{Example of an SVM scatterplot with dividing line. Source: WikiPedia}
@@ -190,7 +191,15 @@
 
 		Our data however is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targetet class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
 
-		We designed the RapidMiner process so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series. 
+		\begin{figure}[h!]
+			\centering
+			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_process.png}
+			\caption{A screenshot of our main process in RapidMiner.}
+		\end{figure}
+
+		We designed the RapidMiner process so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series.
+
+		When we divided the data into training and testing sets, we chose to split them 80/20, which is a popular basic split based on the 80/20 principle, first coined by an Italian named Pareto to describe the distribution between wealth and citizens of Italy, with 20\% of the population owning 80\% of the wealth. This principle has since then been applied to all sorts of fields, and is commonly used as a starting point for data splits in machine learning aswell.\cite{StackOverflow:2012:DataSplit}
 
 	\subsection{Data analysis}
 
@@ -198,10 +207,29 @@
 
 	\chapter{Results}
 
-		
+	\section{Presentation}
+
+		The dataset produced by our parser script was 102594 rows big, containing data from an interval of 71 days. This set was then partitioned into training and testing, giving training about 57 days worth of data, and testing the ramining 14 days.
+
+		When running our test data through the produced model it came out with an accuracy of 60\%, and a deviation interval of 10\%. 
+
+	\section{Discussion}
+
+		\begin{figure}[h!]
+			\centering
+			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_overview.png}
+			\caption{Overview of the testing data, with actual values (red) and predictions (blue, almost entirely covered by actual data plot).}
+		\end{figure}
+
+		\begin{figure}[h!]
+			\centering
+			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_1.png}
+			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_2.png}
+			\caption{Closeup on two different segments of the test data.}
+		\end{figure}
 
 	\chapter{Conclusion}
-	
+
 	\section{Consequences}
 	
 	\section{Significance}
