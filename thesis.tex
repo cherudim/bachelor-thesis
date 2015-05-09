@@ -171,7 +171,7 @@
 
 	\subsection{Data collection}
 
-		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each accesslog-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurence and how many accesses that were made. A number of values derived form the timestamp will also be included, for instance the day of the week and month, minute, hour and period of the day (morning, forenoon, afternoon, evening, night).
+		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each accesslog-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurrence and how many accesses that were made. A number of values derived form the timestamp will also be included, for instance the day of the week and month, minute, hour and period of the day (morning, forenoon, afternoon, evening, night).
 
 		Our parser script is included as Appendix A. It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
 
@@ -225,10 +225,14 @@
 			\centering
 			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_1.png}
 			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_2.png}
-			\caption{Closeup on two different segments of the test data.}
+			\caption{Closeup on two different segments of the test data, left figure is the first day in the set and the second is a closeup on the spike in the second last day.}
 		\end{figure}
 
+		As we can see in the included diagrams, the predicted values follows the actual ones really well, picking up even on short spikes in load. The predicted values almost always stays within the real ones (slightly lower in the higher sections, and higher in the lower ones), suggesting that the model produced is slightly normalized from the training set.
+
 	\chapter{Conclusion}
+
+		RapidMiner managed to produce some really good predictions for our data set, producing fairly accurate predictions for 14 days based on data from 57 days. 
 
 	\section{Consequences}
 	
