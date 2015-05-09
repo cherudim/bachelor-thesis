@@ -179,12 +179,13 @@
 
 	\subsection{Data processing}
 
-		Our training data will be processed with RapidMiner to create a classification model by running it through an \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications.
+		Our training data will be processed with RapidMiner to create a classification model by running it through an \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications (see figure \ref{fig:svmScatterplot}).
 
 		\begin{figure}[h!]
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{svm_sample.png}
 			\caption{Example of an SVM scatterplot with dividing line. Source: WikiPedia}
+			\label{fig:svmScatterplot}
 		\end{figure}
 
 		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM solves this by making use of kernel functions, which are pre-defined functions to project the data points in a higher dimension space, in the hope to improve the separability of the data points.
@@ -194,7 +195,9 @@
 		\begin{figure}[h!]
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_process.png}
-			\caption{A screenshot of our main process in RapidMiner.}
+			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_internal.png}
+			\caption{A screenshot of our process in RapidMiner, including the interal process of the Validation-step.}
+			\label{fig:rapidminerProcess}
 		\end{figure}
 
 		We designed the RapidMiner process so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series.
@@ -219,6 +222,7 @@
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_overview.png}
 			\caption{Overview of the testing data, with actual values (red) and predictions (blue, almost entirely covered by actual data plot).}
+			\label{fig:predictionOverview}
 		\end{figure}
 
 		\begin{figure}[h!]
@@ -226,25 +230,31 @@
 			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_1.png}
 			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_2.png}
 			\caption{Closeup on two different segments of the test data, left figure is the first day in the set and the second is a closeup on the spike in the second last day.}
+			\label{fig:predictionCloseup}
 		\end{figure}
 
-		As we can see in the included diagrams, the predicted values follows the actual ones really well, picking up even on quick spikes in load. The predicted values almost always stays within the real ones (i.e. slightly lower in the higher sections, and higher in the lower ones), suggesting that the model produced is slightly normalized from the training set.
+		As we can see in the included diagrams (figure \ref{fig:predictionOverview} and \ref{fig:predictionCloseup}), the predicted values follows the actual ones really well, picking up even on quick spikes in load. The predicted values almost always stays within the real ones (i.e. slightly lower in the higher sections, and higher in the lower ones), suggesting that the model produced is slightly normalized from the training set.
 
-		Some days after the end of our dataset we had a disruption on the service, so we decided to extract data for that period too to see how the model would handle that period. The service was hit harder than usual, and then went under for a couple of minutes, and after that bounced back to high access coutns for a while before settling down. As we can see in the graph below, the predictions are a bit lower than the real values between the indexes 9250 and 9300, which is the affected timeframe. When the dip comes, the predictions keep on as usual, except for a smaller dip shortly afterwards which is within normal prediction deviation intervals.
+		Some days after the end of our dataset we had a disruption on the service, so we decided to extract data for that period too to see how the model would handle that period. The service was hit harder than usual, and then went under for a couple of minutes, and after that bounced back to high access counts for a while before settling down. As we can see in figure \ref{fig:predictionDisruption}, the predictions are a bit lower than the real values between the indexes 9250 and 9300, which is the affected timeframe. When the dip comes, the predictions keep on as usual, except for a smaller dip shortly afterwards which is within normal prediction deviation intervals.
 
 		\begin{figure}[h!]
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_outage.png}
 			\caption{Closeup on a service disruption, with a sharp, sudden dip when the service went under.}
+			\label{fig:predictionDisruption}
 		\end{figure}
+
+		Overall, the performance of the calculated model is suprisingly good, managing to both provide fairly accurate access estimations and also folloing trends in the data.
 
 	\chapter{Conclusion}
 
-		RapidMiner managed to produce some really good predictions for our data set, producing suprisingly accurate predictions from only about two months worth of data, implying that even with limited historical data it is possible to produce a relevant forecasting model using RapidMiner. 
+		RapidMiner managed to produce some really good predictions for our data set, producing suprisingly accurate predictions from only about two months worth of data, implying that even with limited historical data it is possible to produce a relevant forecasting model using RapidMiner. In a real-world scenario, this method is probably best employed as an iterative process, periodically recalculating the model in order to account for more recent data when making predictions.
 
 	\section{Consequences and Significance}
 
-		The ability to predict 
+		Any aid in predicting load on a service should be of great interest to System Administrators looking to keep their services up and available. By employing a prediction solution like the one we evaluated in this thesis, it is possible to proactively react to recurring load changes, and also to plan resources to keep available. A successful application of this method could more reliably reduce the service capacity according to predicted load, which would help bring costs and power useage down, helping both the service provider and the environment.
+
+		It should be noted that this method is not suitable as the sole source for planning resources, since there are other reasons for load changes than just normal useage. Services are under the constant threat of cyberattacks like Denial of Service (DoS or DDoS, which is a distributed version of DoS), which are performed by sending a high amount of requests to the service with the goal to disrupt the availability of it, either by flooding the service software or the connection to it. These events are better handled by intrusion detection software, which works by monitoring select resources and blacklisting clients based on set criterias.
 
 	\section{Further studies}
 
