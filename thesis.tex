@@ -189,7 +189,7 @@
 
 		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM solves this by making use of kernel functions, which are pre-defined functions to project the data points in a higher dimension space, in the hope to improve the separability of the data points.
 
-		Our data however is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targetet class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
+		Our data however is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targeted class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
 
 		\begin{figure}[h!]
 			\centering
@@ -199,7 +199,7 @@
 
 		We designed the RapidMiner process so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series.
 
-		When we divided the data into training and testing sets, we chose to split them 80/20, which is a popular basic split based on the 80/20 principle, first coined by an Italian named Pareto to describe the distribution between wealth and citizens of Italy, with 20\% of the population owning 80\% of the wealth. This principle has since then been applied to all sorts of fields, and is commonly used as a starting point for data splits in machine learning aswell.\cite{StackOverflow:2012:DataSplit}
+		When we divided the data into training and testing sets, we chose to split them 80/20, which is a popular basic split based on the 80/20 principle, first coined by an Italian named Pareto to describe the distribution between wealth and citizens of Italy, with 20\% of the population owning 80\% of the wealth. This principle has since then been applied to all sorts of fields, and is commonly used as a starting point for data splits in machine learning as well.\cite{StackOverflow:2012:DataSplit}
 
 	\subsection{Data analysis}
 
@@ -209,7 +209,7 @@
 
 	\section{Presentation}
 
-		The dataset produced by our parser script was 102594 rows big, containing data from an interval of 71 days. This set was then partitioned into training and testing, giving training about 57 days worth of data, and testing the ramining 14 days.
+		The dataset produced by our parser script was 102594 rows big, containing data from an interval of 71 days. This set was then partitioned into training and testing, giving training about 57 days worth of data, and testing the remaining 14 days.
 
 		When running our test data through the produced model it came out with an accuracy of 60\%, and a deviation interval of 10\%. 
 
