@@ -211,7 +211,7 @@
 
 		The dataset produced by our parser script was 102594 rows big, containing data from an interval of 71 days. This set was then partitioned into training and testing, giving training about 57 days worth of data, and testing the remaining 14 days.
 
-		When running our test data through the produced model it came out with an accuracy of 60\%, and a deviation interval of 10\%. 
+		The produced model has an estimated accuracy of about 60\%, and a deviation interval of 10\%. When we run our test data through it we got a slightly higher accuracy, up to 62.7\%.
 
 	\section{Discussion}
 
@@ -228,15 +228,23 @@
 			\caption{Closeup on two different segments of the test data, left figure is the first day in the set and the second is a closeup on the spike in the second last day.}
 		\end{figure}
 
-		As we can see in the included diagrams, the predicted values follows the actual ones really well, picking up even on short spikes in load. The predicted values almost always stays within the real ones (slightly lower in the higher sections, and higher in the lower ones), suggesting that the model produced is slightly normalized from the training set.
+		As we can see in the included diagrams, the predicted values follows the actual ones really well, picking up even on quick spikes in load. The predicted values almost always stays within the real ones (i.e. slightly lower in the higher sections, and higher in the lower ones), suggesting that the model produced is slightly normalized from the training set.
+
+		Some days after the end of our dataset we had a disruption on the service, so we decided to extract data for that period too to see how the model would handle that period. The service was hit harder than usual, and then went under for a couple of minutes, and after that bounced back to high access coutns for a while before settling down. As we can see in the graph below, the predictions are a bit lower than the real values between the indexes 9250 and 9300, which is the affected timeframe. When the dip comes, the predictions keep on as usual, except for a smaller dip shortly afterwards which is within normal prediction deviation intervals.
+
+		\begin{figure}[h!]
+			\centering
+			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_outage.png}
+			\caption{Closeup on a service disruption, with a sharp, sudden dip when the service went under.}
+		\end{figure}
 
 	\chapter{Conclusion}
 
-		RapidMiner managed to produce some really good predictions for our data set, producing fairly accurate predictions for 14 days based on data from 57 days. 
+		RapidMiner managed to produce some really good predictions for our data set, producing suprisingly accurate predictions from only about two months worth of data, implying that even with limited historical data it is possible to produce a relevant forecasting model using RapidMiner. 
 
-	\section{Consequences}
-	
-	\section{Significance}
+	\section{Consequences and Significance}
+
+		The ability to predict 
 
 	\section{Further studies}
 
