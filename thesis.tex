@@ -179,7 +179,7 @@
 
 	\subsection{Data processing}
 
-		Our training data will be processed with RapidMiner to create a classification model by running it through an \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications (see figure \ref{fig:svmScatterplot}).
+		Our training data will be processed with RapidMiner to create a classification model by running it through an \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications (see figure \ref{fig:svmScatterplot}). The reason for choosing SVM over other classification algorithms is due to SVMs' ability to handle high dimensional data, and general good performance \cite[p. 28]{SupportVectorMachineIntroduction}. 
 
 		\begin{figure}[h!]
 			\centering
@@ -188,9 +188,11 @@
 			\label{fig:svmScatterplot}
 		\end{figure}
 
-		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM solves this by making use of kernel functions, which are pre-defined functions to project the data points in a higher dimension space, in the hope to improve the separability of the data points.
+		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM has two ways of solving this, first by applying a soft margin which makes a tradeoff where it allows a small number of missclassifications in order to improve generability and computational efficiency \cite[p. 12]{SupportVectorMachineIntroduction}, and secondly by projecting the data points in higher dimension space in order to improve the separability of the points. The second method makes use of kernel functions to keep computational requirements down, which are pre-defined functions that are used to substitute the actual dot product with a representation for another dimensional space \cite[p. 17]{SupportVectorMachineIntroduction}. 
 
-		Our data however is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targeted class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
+		There are several kernel functions available for SVM in RapidMiner, and it is crucial in picking a good one to get the best predictions out of it. We have chosen to use a \textit{Gaussian Combination} function, which has a very low rate of estimation and approximation errors \cite["Notion of Universal Kernels"]{Quora:2012:GaussianKernel}, but in return requires more computational resources than simpler kernels.
+
+		Our data is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targeted class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
 
 		\begin{figure}[h!]
 			\centering
@@ -214,10 +216,6 @@
 
 		The dataset produced by our parser script was 102594 rows big, containing data from an interval of 71 days. This set was then partitioned into training and testing, giving training about 57 days worth of data, and testing the remaining 14 days.
 
-		The produced model has an estimated accuracy of about 60\%, and a deviation interval of 10\%. When we run our test data through it we got a slightly higher accuracy, up to 62.7\%.
-
-	\section{Discussion}
-
 		\begin{figure}[h!]
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_overview.png}
@@ -225,30 +223,17 @@
 			\label{fig:predictionOverview}
 		\end{figure}
 
-		\begin{figure}[h!]
-			\centering
-			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_1.png}
-			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_closeup_2.png}
-			\caption{Closeup on two different segments of the test data, left figure is the first day in the set and the second is a closeup on the spike in the second last day.}
-			\label{fig:predictionCloseup}
-		\end{figure}
+		Figure \ref{fig:predictionOverview} shows the testing dataset with the predictions projected in front of the actual values. The predictions are almot identical in shape for each day, but varies in heights depending on weekday and day of month, suggesting that the model has picked up on the differences in traffic for different periods of the week and month. The shape for a day roughly adds upp to the actual shape, but the predictions are much less exagerated than the real values, making them unsuitable as estimates on actual load, but might be useful for determining relations between different periods.
 
-		As we can see in the included diagrams (figure \ref{fig:predictionOverview} and \ref{fig:predictionCloseup}), the predicted values follows the actual ones really well, picking up even on quick spikes in load. The predicted values almost always stays within the real ones (i.e. slightly lower in the higher sections, and higher in the lower ones), suggesting that the model produced is slightly normalized from the training set.
+		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the accesscount-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set.
 
-		Some days after the end of our dataset we had a disruption on the service, so we decided to extract data for that period too to see how the model would handle that period. The service was hit harder than usual, and then went under for a couple of minutes, and after that bounced back to high access counts for a while before settling down. As we can see in figure \ref{fig:predictionDisruption}, the predictions are a bit lower than the real values between the indexes 9250 and 9300, which is the affected timeframe. When the dip comes, the predictions keep on as usual, except for a smaller dip shortly afterwards which is within normal prediction deviation intervals.
+	\section{Discussion}
 
-		\begin{figure}[h!]
-			\centering
-			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_outage.png}
-			\caption{Closeup on a service disruption, with a sharp, sudden dip when the service went under.}
-			\label{fig:predictionDisruption}
-		\end{figure}
-
-		Overall, the performance of the calculated model is suprisingly good, managing to both provide fairly accurate access estimations and also folloing trends in the data.
+		
 
 	\chapter{Conclusion}
 
-		RapidMiner managed to produce some really good predictions for our data set, producing suprisingly accurate predictions from only about two months worth of data, implying that even with limited historical data it is possible to produce a relevant forecasting model using RapidMiner. In a real-world scenario, this method is probably best employed as an iterative process, periodically recalculating the model in order to account for more recent data when making predictions.
+		
 
 	\section{Consequences and Significance}
 
@@ -258,7 +243,7 @@
 
 	\section{Further studies}
 
-		There are several other resources that would be interesting to look at in a real-world scenario besides HTTP load. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
+		There are several other resources that would be interesting to predict for a real-world scenario besides HTTP load. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
 
 	\backmatter
 
