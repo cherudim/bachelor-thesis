@@ -87,27 +87,27 @@
 
 		For this thesis we have chosen to look at a single service, an e-commerce platform, and only look at the HTTP load for this service. We will use an existing machine learning software, RapidMiner, to do the analysis and will not evaluate any other software.
 
-	\section{Scientific base}
+	\chapter{Scientific base}
 
-	\subsection{Article: Load prediction models in web-based systems}
+	\section{Article: Load prediction models in web-based systems}
 	
 		Andreolini and Casolaris' paper ``Load prediction models in web-based systems'' \cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction algorithm which creates, during run-time, a prediction of the load the server will be subjected to.
 
 		Two major differences between this thesis and Andreolini and Casolaris' paper are that we are not creating predictions for real-time use, but rather to be used to plan resources ahead of time, and that we are investigating whether it is possible to ``teach'' software how to make these predictions.
 
-	\subsection{Article: Server Load Prediction on Wavelet Packet and Support Vector Regression}
+	\section{Article: Server Load Prediction on Wavelet Packet and Support Vector Regression}
 		
 		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with Support Vector Regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
 		
 		One major difference between our thesis and the work of Shuping and Changzhen is that they use existing algorithms and combine them, while we will try to accomplish a result with machine learning software. Another difference is that their sample rate is much more frequent than ours, with one sample every two seconds compared to one every minute.
 	
-	\subsection{Article: Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing}
+	\section{Article: Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing}
 	
 		In the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} written by Saripalli et al. they demonstrate the use of load prediction algorithms for cloud platforms. Firstly, they track the load, this is followed by load prediction, by using cubic spline Interpolation, and a hotspot detection algorithm for sudden spikes. They speculate that these algorithms may, when integrated into the autonomic management framework of a cloud platform, be used to ensure that SaaS sessions, virtual desktops or virtual machine (VM) pools are autonomically provisioned on demand, in an elastic manner. The result of their work where that there where indications that the algorithms were able to match representative SaaS load trends accurately, and that their approach is suitable to support different load decision systems on cloud platforms with highly variable trends in demand.
 		
 		When comparing this article and our thesis at least one major difference can be found, like in the other articles the difference is that we will use machine learning software for our analysis instead of writing an analysis and prediction algorithm from scratch.
 
-	\subsection{Summary} 
+	\section{Summary} 
 		
 		In this section we will summarize these articles, and our thesis stance to them. One thing common to all these articles are that none of them use machine learning software, instead they use algorithms, both ones made by themselves and existing. The third article is the only one with a specific algorithm for hotspot detection. Our thesis greatest difference from these articles are that we will use machine learning software and not create any personal algorithms for predictions. One other difference is that we will not make any predictions run-time, but rather once, or twice, a day.
 		
@@ -202,7 +202,7 @@
 			\label{fig:rapidminerProcess}
 		\end{figure}
 
-		We designed the RapidMiner process so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series.
+		We designed the RapidMiner process (Figure \ref{fig:rapidminerProcess}) so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series.
 
 		When we divided the data into training and testing sets, we chose to split them 80/20, which is a popular basic split based on the 80/20 principle, first coined by an Italian named Pareto to describe the distribution between wealth and citizens of Italy, with 20\% of the population owning 80\% of the wealth. This principle has since then been applied to all sorts of fields, and is commonly used as a starting point for data splits in machine learning as well.\cite{StackOverflow:2012:DataSplit}
 
@@ -227,15 +227,17 @@
 
 		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the accesscount-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set.
 
+	\chapter{Conclusion}
+
+	\section{Summary}
+
+		While we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and useable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be useable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted vaules should be kept to ensure the service not struggling to respond to requests.
+
 	\section{Discussion}
 
 		While the predictions made by our model are not applicable for determining the actual number of accesses on the service for a given period of time, it still manages to find out a number of usual things from the dataset. Firstly, it has figured out the general load profile for a day, thereby giving information about when the service is most heavily used. It has also figured out the relation between weekdays, which days that have more accesses, and it can also differentiate between periods of the month, with the week around the 25th (pay day) being predicted higher than others. It did however not manage to predict the increased demand on the 25th itself, which is interesting but would probably have been caught if we had more historical data to train the model with.
 
-		That said, this method alone is unsuitable to base resource planning around, since it does not give a good estimate of how hard the service will be hit, just if it is more or less than ``usual''. For many services, there is a roof to how many requests the software can handle at the same time, making actual number of accesses important to know with some certainty, if we wish to reliably adjust capacity for the service based on predictions. Our model is not useless though, for example in our data we can see that we do not need more than about half of normal capacity during the night, so we could reduce our server capacity with 50\% and it should not make a difference for our users, which would noticeable reduce total power usage, and might also theoretically prolong the lifetime of the hardware.
-
-	\chapter{Conclusion}
-
-		While we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and usable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be usable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
+		That said, this method alone is unsuitable to base resource planning around, since it does not give a good estimate of how hard the service will be hit, just if it is more or less than ``usual''. For many services, there is a roof to how many requests the software can handle at the same time, making actual number of accesses important to know with some certainity, if we wish to reliably adjust capacity for the service based on predictions. Our model is not useless though, for example in our data we can see that we do not need more than about half of normal capacity during the night, so we could reduce our server capacity by 50\% and it should not make a difference for our users, which would noticeable reduce total power useage, and might also theoretically prolong the lifetime of the hardware.
 
 	\section{Consequences and Significance}
 

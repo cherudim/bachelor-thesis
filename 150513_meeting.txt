@@ -1,0 +1,40 @@
+Abstract:
+	Saknar massa innehåll. Håll kort, ca 300 ord max?
+
+Application:
+	Mer detaljerat på RapidMiner. 
+		Hur ser datat ut? Vilka värden ger vi till RapidMiner? 
+		Beskriv stegen i RapidMiner från fig 2.2.
+
+Results:
+	Hjälp läsaren, beskriv grafen i text också, vad man ser, observera mönstret i grafen. 
+	Presentation är faktuella beskrivningar, objektiv
+	Diskussion är plats för utsvängningar
+	Kolla standardavvikelse mellan förutsägningar och verlkiga värden
+	Confidentiality-värden för vår graf?
+	Topp-belastning - Hur uppnå? Går det?
+
+Conclusion:
+	Första stycket ska vara under en section. "Summary"? - OK
+	Flytta Discussion dit? - OK
+	Consequences ska behandlas i Discussion. 
+	Ta upp ethical igen. Ethical Consequences
+
+Scientific Base:
+	Eget kapitel - OK
+	Summary - "Summarize the differences" istället för "summarize the articles"
+
+Consequences
+	Spara ström
+	Rädda miljön
+
+Background
+	Berätta om machine learning och RapidMiner
+
+Betygskriterier:
+	U11 - Argumentation
+	Referenser
+		RapidMiner?
+		Background - Referera mera
+		Metod - referera termer mot "The Good Research Guide"
+		Ref 9 - FÅ med aktuell rubrik i referens-entryn istället för manuellt refererad i texten.
