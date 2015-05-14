@@ -119,25 +119,25 @@
 
 	\subsubsection{Chosen research strategy}
 
-		For this thesis we will perform a \textit{case study}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect \textit{empirical data} from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
+		For this thesis we will perform a \textit{case study} \cite{denscombe2010good}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect \textit{empirical data} \cite{denscombe2010good} from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
 
 	\subsubsection{Alternative research strategies}
 
-		Instead of doing a case study, a broader \textit{survey} might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
+		Instead of doing a case study, a broader \textit{survey} \cite{denscombe2010good} might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
 
-		Instead of looking at a live, ``real-world'' service, we could perform \textit{experiments} where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
+		Instead of looking at a live, ``real-world'' service, we could perform \textit{experiments} \cite{denscombe2010good} where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
 
 	\subsection{Data collection}
 
 	\subsubsection{Chosen data collection method}
 
-		In the data collection phase, we will collect \textit{quantitative data} by parsing \textit{documented} access logs from the services web servers, and formatting the extracted data in \textit{nominal form}, categorized by access time. We have decided to keep a rate of one sample per minute, in order to keep dataset sizes at a reasonable level while retaining the ability to make fine-grained predictions from the data.
+		In the data collection phase, we will collect \textit{quantitative data} \cite{denscombe2010good} by parsing \textit{documented} \cite{denscombe2010good} access logs from the services web servers, and formatting the extracted data in \textit{nominal form} \cite{denscombe2010good}, categorized by access time. We have decided to keep a rate of one sample per minute, in order to keep dataset sizes at a reasonable level while retaining the ability to make fine-grained predictions from the data.
 
 	\subsubsection{Alternative data collection methods}
 
-		Our initial thought was to use an \textit{observation} approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
+		Our initial thought was to use an \textit{observation} \cite{denscombe2010good} approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
 
-		Both \textit{questionnaires} and \textit{interviews} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
+		Both \textit{questionnaires} \cite{denscombe2010good} and \textit{interviews} \cite{denscombe2010good} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
 
 	\subsection{Data processing}
 
@@ -147,7 +147,7 @@
 
 	\subsubsection{Alternative data processing methods}
 
-		Since our research question specifically states that we want to see if machine learning is a valid tool to use for load prediction, we need quantitative data for the software to process. If we would rather analyse the data manually or by some other method, \textit{qualitative data} might have been another option, but machine learning requires large data sets in order to learn about and understand relations in the data.
+		Since our research question specifically states that we want to see if machine learning is a valid tool to use for load prediction, we need quantitative data for the software to process. If we would rather analyse the data manually or by some other method, \textit{qualitative data} \cite{denscombe2010good} might have been another option, but machine learning requires large data sets in order to learn about and understand relations in the data.
 
 	\subsection{Data analysis}
 

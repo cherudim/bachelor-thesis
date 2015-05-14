@@ -36,5 +36,5 @@ Betygskriterier:
 	Referenser
 		RapidMiner?
 		Background - Referera mera
-		Metod - referera termer mot "The Good Research Guide"
+		Metod - referera termer mot "The Good Research Guide" - OK
 		Ref 9 - FÅ med aktuell rubrik i referens-entryn istället för manuellt refererad i texten.
