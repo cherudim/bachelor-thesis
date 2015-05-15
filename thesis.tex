@@ -50,7 +50,7 @@
 
 		System Administrators are responsible for keeping servers and services up and running. Planning capacity is a difficult task, since it is hard to know how the load will be in the future. There are tools available for collecting and storing a lot of different data about a server, but this information is mainly used when trying to deduce what caused an outage or slowdown, and not so much about trying to foresee issues. One other method available today are monitoring tools, which run tests against servers in real-time and will send out alerts when values cross set thresholds, but these kinds of systems are only really useful for reacting to issues, not preventing them.
 
-		Depending on what platform the service is hosted on, auto-scaling might be available already \cite{Amazon:2015:AutoScale}, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform, which leads to that during this time the service will be slow or even unaccessible, or the spike might even be over when the platform has finished scaling up. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
+		Depending on what platform the service is hosted on, auto-scaling might be available already \cite{Amazon:2015:AutoScale}, but it is usually done in response to a change in load, and therefore the needed capacity will not be available directly when needed, since it usually takes time first to detect the load change, and then to actually scale up the platform, which leads to that during this time the service will be slow or even inaccessible, or the spike might even be over when the platform has finished scaling up. On other platforms auto-scaling is not available, for example if you host your own servers, which makes proactive measures the only alternative.
 
 		Without predictions, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
 
@@ -198,7 +198,7 @@
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_process.png}
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_internal.png}
-			\caption{A screenshot of our process in RapidMiner, including the interal process of the Validation-step.}
+			\caption{A screenshot of our process in RapidMiner, including the internal process of the Validation-step.}
 			\label{fig:rapidminerProcess}
 		\end{figure}
 
@@ -237,7 +237,7 @@
 
 		While the predictions made by our model are not applicable for determining the actual number of accesses on the service for a given period of time, it still manages to find out a number of usual things from the dataset. Firstly, it has figured out the general load profile for a day, thereby giving information about when the service is most heavily used. It has also figured out the relation between weekdays, which days that have more accesses, and it can also differentiate between periods of the month, with the week around the 25th (pay day) being predicted higher than others. It did however not manage to predict the increased demand on the 25th itself, which is interesting but would probably have been caught if we had more historical data to train the model with.
 
-		That said, this method alone is unsuitable to base resource planning around, since it does not give a good estimate of how hard the service will be hit, just if it is more or less than ``usual''. For many services, there is a roof to how many requests the software can handle at the same time, making actual number of accesses important to know with some certainty, if we wish to reliably adjust capacity for the service based on predictions. Our model is not useless though, for example in our data we can see that we do not need more than about half of normal capacity during the night, so we could reduce our server capacity by 50\% and it should not make a difference for our users, which would noticeable reduce total power useage, and might also theoretically prolong the lifetime of the hardware.
+		That said, this method alone is unsuitable to base resource planning around, since it does not give a good estimate of how hard the service will be hit, just if it is more or less than ``usual''. For many services, there is a roof to how many requests the software can handle at the same time, making actual number of accesses important to know with some certainty, if we wish to reliably adjust capacity for the service based on predictions. Our model is not useless though, for example in our data we can see that we do not need more than about half of normal capacity during the night, so we could reduce our server capacity by 50\% and it should not make a difference for our users, which would noticeable reduce total power usage, and might also theoretically prolong the lifetime of the hardware.
 
 	\section{Consequences and Significance}
 
