@@ -1,5 +1,5 @@
 Abstract:
-	Saknar massa innehåll. Håll kort, ca 300 ord max?
+	Saknar massa innehåll. Håll kort, ca 300 ord max? - OK
 
 Application:
 	Mer detaljerat på RapidMiner. 
@@ -22,7 +22,7 @@ Conclusion:
 
 Scientific Base:
 	Eget kapitel - OK
-	Summary - "Summarize the differences" istället för "summarize the articles"
+	Summary - "Summarize the differences" istället för "summarize the articles" - OK (Please check if it really is ok)
 
 Consequences
 	Spara ström
