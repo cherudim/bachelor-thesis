@@ -188,7 +188,7 @@
 			\label{fig:svmScatterplot}
 		\end{figure}
 
-		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM has two ways of solving this, first by applying a soft margin which makes a tradeoff where it allows a small number of misclassifications in order to improve generability and computational efficiency \cite[p. 12]{SupportVectorMachineIntroduction}, and secondly by projecting the data points in higher dimension space in order to improve the separability of the points. The second method makes use of kernel functions to keep computational requirements down, which are pre-defined functions that are used to substitute the actual dot product with a representation for another dimensional space \cite[p. 17]{SupportVectorMachineIntroduction}. 
+		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM has two ways of solving this, first by applying a soft margin which makes a tradeoff where it allows a small number of misclassification in order to improve generability and computational efficiency \cite[p. 12]{SupportVectorMachineIntroduction}, and secondly by projecting the data points in higher dimension space in order to improve the separability of the points. The second method makes use of kernel functions to keep computational requirements down, which are pre-defined functions that are used to substitute the actual dot product with a representation for another dimensional space \cite[p. 17]{SupportVectorMachineIntroduction}. 
 
 		There are several kernel functions available for SVM in RapidMiner, and it is crucial in picking a good one to get the best predictions out of it. We have chosen to use a \textit{Gaussian Combination} function, which has a very low rate of estimation and approximation errors \cite["Notion of Universal Kernels"]{Quora:2012:GaussianKernel}, but in return requires more computational resources than simpler kernels.
 
@@ -211,7 +211,7 @@
 			\label{fig:rapidminerProcess}
 		\end{figure}
 		
-		We designed the RapidMiner process (Figure \ref{fig:rapidminerProcess}) so that it reads our training set and applies roles to the columns therein. After that we use a step called Windowing to segment the data into series, that will be run one by one through the SVM classifier for training and generate sub-models for each series.
+		We designed the RapidMiner process (Figure \ref{fig:rapidminerProcess}) so that it reads our training set and the columns applied roles. After that we use a step called \textit{windowing} to segment the data into series. The \textit{validation} process is divided in training, where the SVM algorithm generate sub-models for each series, and testing, where the model is tested against the dataset that made the model to give a estimated confidence in percent. When the \textit{validation} process is done the model is saved with \textit{write model}. After RapidMiner have the model it retrieve other datasets to apply the model to them and return the dataset with prediction of accesses added to each row and the confidence of the prediction in percent.
 
 		When we divided the data into training and testing sets, we chose to split them 80/20, which is a popular basic split based on the 80/20 principle, first coined by an Italian named Pareto to describe the distribution between wealth and citizens of Italy, with 20\% of the population owning 80\% of the wealth. This principle has since then been applied to all sorts of fields, and is commonly used as a starting point for data splits in machine learning as well.\cite{StackOverflow:2012:DataSplit}
 
@@ -240,7 +240,7 @@
 
 	\section{Summary}
 
-		While we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and useable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be useable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
+		While we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and usable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be usable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
 
 	\section{Discussion}
 
