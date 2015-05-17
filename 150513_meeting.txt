@@ -3,8 +3,8 @@ Abstract:
 
 Application:
 	Mer detaljerat på RapidMiner. 
-		Hur ser datat ut? Vilka värden ger vi till RapidMiner? 
-		Beskriv stegen i RapidMiner från fig 2.2.
+		Hur ser datat ut? Vilka värden ger vi till RapidMiner? - OK
+		Beskriv stegen i RapidMiner från fig 2.2. - OK
 
 Results:
 	Hjälp läsaren, beskriv grafen i text också, vad man ser, observera mönstret i grafen. 

@@ -190,18 +190,18 @@
 
 		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM has two ways of solving this, first by applying a soft margin which makes a tradeoff where it allows a small number of misclassification in order to improve generability and computational efficiency \cite[p. 12]{SupportVectorMachineIntroduction}, and secondly by projecting the data points in higher dimension space in order to improve the separability of the points. The second method makes use of kernel functions to keep computational requirements down, which are pre-defined functions that are used to substitute the actual dot product with a representation for another dimensional space \cite[p. 17]{SupportVectorMachineIntroduction}. 
 
-		There are several kernel functions available for SVM in RapidMiner, and it is crucial in picking a good one to get the best predictions out of it. We have chosen to use a \textit{Gaussian Combination} function, which has a very low rate of estimation and approximation errors \cite["Notion of Universal Kernels"]{Quora:2012:GaussianKernel}, but in return requires more computational resources than simpler kernels.
+		There are several kernel functions available for SVM in RapidMiner, and it is crucial in picking a good one to get the best predictions out of it. We have chosen to use a \textit{Gaussian Combination} function, which has a very low rate of estimation and approximation errors \cite[section "Notion of Universal Kernels"]{Quora:2012:GaussianKernel}, but in return requires more computational resources than simpler kernels.
 
 		Our data is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targeted class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
 
 		\begin{figure}[h!]
 			\centering
-			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_formatted_dataset.png}
+			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_dataset.png}
 			\caption{A screenshot of the formatted data given to RapidMiner}
 			\label{fig:rapidminerDataset}
-		\end{figure}	
-		
-		When the data is imported to RapidMiner we divide it into several columns (Figure \ref{fig:rapidminerDataset}), as you can see in the figure the columns are the following: Timestamp (The ID for each row), day of the week in a number, the day of the month, the period of the day (morning, forenoon, afternoon, evening, night) in a number, the year, month, hour, minute and the amount of accesses made at this timestamp (the label the model is taught to predict). The reason for giving parts of the timestamp columns of their own is that it enables the SVM to build a model that may catch trends in all those areas, for example a trend could be: every month at the 25th, during afternoon, the load is increased. 
+		\end{figure}
+
+		When importing the data to RapidMiner, we have to select a role and type of each column. As shown in figure \ref{fig:rapidminerDataset}, the following columns are present: A number of columns marked as regular integer attributes; weekday (represented as an integer, since RapidMiners' implementation of SVM can only handle numbers), day of month, period (Morning, forenoon, afternoon, evening, night, again represented as an integer), yeah, month, hour and minute. Then we have the Timestamp, which is marked as date\_time and id, since it is the identifying attribute for each row. Lastly we have the number of accesses made, this field is an integer, but also has to be marked as ``label'' to make RapidMiner understand that it is this field that we are interested in predicting. The reason for splitting up the timestamp into several columns like this is that we were not sure how much data RapidMiner could extract from the timestamp alone, for example the weekday and period, so we decided to play it safe and provide these from the start. We also hope that by providing all of these values separately, it will have an easier time picking up on sub-trends in the dataset, for example ``peak'' minutes and hours, independently of other values.
 		
 		\begin{figure}[h!]
 			\centering
@@ -211,7 +211,7 @@
 			\label{fig:rapidminerProcess}
 		\end{figure}
 		
-		We designed the RapidMiner process (Figure \ref{fig:rapidminerProcess}) so that it reads our training set and the columns applied roles. After that we use a step called \textit{windowing} to segment the data into series. The \textit{validation} process is divided in training, where the SVM algorithm generate sub-models for each series, and testing, where the model is tested against the dataset that made the model to give a estimated confidence in percent. When the \textit{validation} process is done the model is saved with \textit{write model}. After RapidMiner have the model it retrieve other datasets to apply the model to them and return the dataset with prediction of accesses added to each row and the confidence of the prediction in percent.
+		Figure \ref{fig:rapidminerProcess} shows our RapidMiner process. First we read the data-set, which has already been imported and columns assigned their correct data types and roles, and \textit{split it} into training and testing sets. Each set is then being \textit{windowed}, which is a process to segment the data into series for use in the next step. The \textit{validation} block is actually just a container for a sub-process, which runs \textit{SVM} on the data series, and outputs a model. It also tests the model by \textit{applying it} on the training data and measures \textit{performance}, which is then passed on to outside the subprocess along with the model. The \textit{Write Model} operator just saves the model to a file for reuse. After the model is generated and saved, we apply it first on the testing split of the original set, and then on two more sets (set in the same timeframe, but one with real values and one with randomized ones, to validate the independece of the predictions), and all results are run through an performance operator before being connected to the output of the process.
 
 		When we divided the data into training and testing sets, we chose to split them 80/20, which is a popular basic split based on the 80/20 principle, first coined by an Italian named Pareto to describe the distribution between wealth and citizens of Italy, with 20\% of the population owning 80\% of the wealth. This principle has since then been applied to all sorts of fields, and is commonly used as a starting point for data splits in machine learning as well.\cite{StackOverflow:2012:DataSplit}
 
@@ -253,6 +253,10 @@
 		Any aid in predicting load on a service should be of great interest to System Administrators looking to keep their services up and available. By employing a prediction solution like the one we evaluated in this thesis, it is possible to proactively react to recurring load changes, and also to plan resources to keep available. A successful application of this method could more reliably reduce the service capacity according to predicted load, which would help bring costs and power usage down, helping both the service provider and the environment.
 
 		It should be noted that this method is not suitable as the sole source for planning resources, since there are other reasons for load changes than just normal usage. Services are under the constant threat of cyberattacks like Denial of Service (DoS or DDoS, which is a distributed version of DoS), which are performed by sending a high amount of requests to the service with the goal to disrupt the availability of it, either by flooding the service software or the connection to it. These events are better handled by intrusion detection software, which works by monitoring select resources and blacklisting clients based on set criterias.
+
+	\subsection{Ethical consequences}
+
+		We can not identify any ethical or social consequences from this study. The data used to produce predictions is completely anonymous, only containing information about the time and number of accessess, leaving no clue as to who or where from the accesses were made. The only consequence we can identify is a positive one, where energy could be conserved by turning off unnecessary capacity during low hours.
 
 	\section{Further studies}
 
