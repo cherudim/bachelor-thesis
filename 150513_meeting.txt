@@ -18,15 +18,15 @@ Conclusion:
 	Första stycket ska vara under en section. "Summary"? - OK
 	Flytta Discussion dit? - OK
 	Consequences ska behandlas i Discussion. 
-	Ta upp ethical igen. Ethical Consequences
+	Ta upp ethical igen. Ethical Consequences - OK
 
 Scientific Base:
 	Eget kapitel - OK
-	Summary - "Summarize the differences" istället för "summarize the articles" - OK (Please check if it really is ok)
+	Summary - "Summarize the differences" istället för "summarize the articles" - OK 
 
 Consequences
-	Spara ström
-	Rädda miljön
+	Spara ström - OK
+	Rädda miljön - OK
 
 Background
 	Berätta om machine learning och RapidMiner
@@ -37,4 +37,4 @@ Betygskriterier:
 		RapidMiner?
 		Background - Referera mera
 		Metod - referera termer mot "The Good Research Guide" - OK
-		Ref 9 - FÅ med aktuell rubrik i referens-entryn istället för manuellt refererad i texten.
+		Ref 9 - FÅ med aktuell rubrik i referens-entryn istället för manuellt refererad i texten. -OK
