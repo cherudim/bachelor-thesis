@@ -171,7 +171,7 @@
 
 	\subsection{Data collection}
 
-		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each accesslog-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurrence and how many accesses that were made. A number of values derived form the timestamp will also be included, for instance the day of the week and month, minute, hour and period of the day (morning, forenoon, afternoon, evening, night).
+		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each access log-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurrence and how many accesses that were made. A number of values derived form the timestamp will also be included, for instance the day of the week and month, minute, hour and period of the day (morning, forenoon, afternoon, evening, night).
 
 		Our parser script is included as Appendix A. It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
 
@@ -211,7 +211,7 @@
 			\label{fig:rapidminerProcess}
 		\end{figure}
 		
-		Figure \ref{fig:rapidminerProcess} shows our RapidMiner process. First we read the data-set, which has already been imported and columns assigned their correct data types and roles, and \textit{split it} into training and testing sets. Each set is then being \textit{windowed}, which is a process to segment the data into series for use in the next step. The \textit{validation} block is actually just a container for a sub-process, which runs \textit{SVM} on the data series, and outputs a model. It also tests the model by \textit{applying it} on the training data and measures \textit{performance}, which is then passed on to outside the sub process along with the model. The \textit{Write Model} operator just saves the model to a file for reuse. After the model is generated and saved, we apply it first on the testing split of the original set, and then on two more sets (set in the same timeframe, but one with real values and one with randomized ones, to validate the independence of the predictions), and all results are run through an performance operator before being connected to the output of the process.
+		Figure \ref{fig:rapidminerProcess} shows our RapidMiner process. First we read the data-set, which has already been imported and columns assigned their correct data types and roles, and \textit{split it} into training and testing sets. Each set is then being \textit{windowed}, which is a process to segment the data into series for use in the next step. The \textit{validation} block is actually just a container for a sub-process, which runs \textit{SVM} on the data series, and outputs a model. It also tests the model by \textit{applying it} on the training data and measures \textit{performance}, which is then passed on to outside the sub process along with the model. The \textit{Write Model} operator just saves the model to a file for reuse. After the model is generated and saved, we apply it first on the testing split of the original set, and then on two more sets (set in the same time frame, but one with real values and one with randomized ones, to validate the independence of the predictions), and all results are run through an performance operator before being connected to the output of the process.
 
 		When we divided the data into training and testing sets, we chose to split them 80/20, which is a popular basic split based on the 80/20 principle, first coined by an Italian named Pareto to describe the distribution between wealth and citizens of Italy, with 20\% of the population owning 80\% of the wealth. This principle has since then been applied to all sorts of fields, and is commonly used as a starting point for data splits in machine learning as well. \cite{StackOverflow:2012:DataSplit}
 
@@ -235,10 +235,10 @@
 		Figure \ref{fig:predictionOverview} shows the testing dataset with the predictions projected in front of the actual values (label). As the figure shows the predictions are almost identical in shape for each day, but varies in heights depending on weekday and day of month, suggesting that the model has picked up on the differences in traffic for different periods of the week and month. 
 
 		The shape for a day roughly adds up to the actual shape, but the predictions are much less exaggerated than the real values, making them unsuitable as estimates on actual load, but might be useful for determining relations between different periods. 
-		
+
 		The shape of the prediction for a day can roughly be described as starting each day at a low load and then gradually rise until around midday, after midday the load is quite constant to somewhere around late afternoon or early evening where the load once again rises, this time much faster, only to plummet at the end of the day and restart the cycle.
 
-		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the accesscount-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set.
+		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the access count-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set.
 
 	\chapter{Conclusion}
 
@@ -256,7 +256,7 @@
 
 		Any aid in predicting load on a service should be of great interest to System Administrators looking to keep their services up and available. By employing a prediction solution like the one we evaluated in this thesis, it is possible to proactively react to recurring load changes, and also to plan resources to keep available. A successful application of this method could more reliably reduce the service capacity according to predicted load, which would help bring costs and power usage down, helping both the service provider and the environment.
 
-		It should be noted that this method is not suitable as the sole source for planning resources, since there are other reasons for load changes than just normal usage. Services are under the constant threat of cyberattacks like Denial of Service (DoS or DDoS, which is a distributed version of DoS), which are performed by sending a high amount of requests to the service with the goal to disrupt the availability of it, either by flooding the service software or the connection to it. These events are better handled by intrusion detection software, which works by monitoring select resources and blacklisting clients based on set criterias.
+		It should be noted that this method is not suitable as the sole source for planning resources, since there are other reasons for load changes than just normal usage. Services are under the constant threat of cyberattacks like Denial of Service (DoS or DDoS, which is a distributed version of DoS), which are performed by sending a high amount of requests to the service with the goal to disrupt the availability of it, either by flooding the service software or the connection to it. These events are better handled by intrusion detection software, which works by monitoring select resources and blacklisting clients based on set criteria.
 
 	\subsection{Ethical consequences}
 
@@ -266,7 +266,7 @@
 
 		There are several other resources that would be interesting to predict for a real-world scenario besides HTTP load. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
 		
-		The model can be modified to be able to predict values more accurately if it were run on smaller timerange, more often and is told to look at previous values. The reason for this is because it will be able to react to the latest accesscount and check if it matches any known trends from the model. The downside of doing that is that the process might, in the long run, be more costly than it is worth.
+		The model can be modified to be able to predict values more accurately if it were run on smaller time range, more often and is told to look at previous values. The reason for this is because it will be able to react to the latest access count and check if it matches any known trends from the model. The downside of doing that is that the process might, in the long run, be more costly than it is worth.
 
 	\backmatter
 
