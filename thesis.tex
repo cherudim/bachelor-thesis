@@ -228,11 +228,18 @@
 		\begin{figure}[h!]
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_overview.png}
-			\caption{Overview of the testing data, with actual values (red) and predictions (blue).}
+			\caption{Overview of the testing data, with actual values (light blue) and predictions (red).}
 			\label{fig:predictionOverview}
 		\end{figure}
 
-		Figure \ref{fig:predictionOverview} shows the testing dataset with the predictions projected in front of the actual values (label). As the figure shows the predictions are almost identical in shape for each day, but varies in heights depending on weekday and day of month, suggesting that the model has picked up on the differences in traffic for different periods of the week and month. 
+		\begin{figure}[h!]
+			\centering
+			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{prediction_zoomed.png}
+			\caption{Testing data with predictions, zoomed in (actual values in light blue and predictions in red)}
+			\label{fig:predictionZoomed}
+		\end{figure}
+
+		Figure \ref{fig:predictionOverview} shows the testing dataset with the predictions projected in front of the actual values (label), and figure \ref{fig:predictionZoomed} is zoomed in on an interval of roughly three days to better show the predictions versus actual values. As the figure shows the predictions are almost identical in shape for each day, but varies in heights depending on weekday and day of month, suggesting that the model has picked up on the differences in traffic for different periods of the week and month.
 
 		The shape for a day roughly adds up to the actual shape, but the predictions are much less exaggerated than the real values, making them unsuitable as estimates on actual load, but might be useful for determining relations between different periods. 
 
@@ -250,7 +257,9 @@
 
 		While the predictions made by our model are not applicable for determining the actual number of accesses on the service for a given period of time, it still manages to find out a number of usual things from the dataset. Firstly, it has figured out the general load profile for a day, thereby giving information about when the service is most heavily used. It has also figured out the relation between weekdays, which days that have more accesses, and it can also differentiate between periods of the month, with the week around the 25th (pay day) being predicted higher than others. It did however not manage to predict the increased demand on the 25th itself, which is interesting but would probably have been caught if we had more historical data to train the model with.
 
-		That said, this method alone is unsuitable to base resource planning around, since it does not give a good estimate of how hard the service will be hit, just if it is more or less than ``usual''. For many services, there is a roof to how many requests the software can handle at the same time, making actual number of accesses important to know with some certainty, if we wish to reliably adjust capacity for the service based on predictions. Our model is not useless though, for example in our data we can see that we do not need more than about half of normal capacity during the night, so we could reduce our server capacity by 50\% and it should not make a difference for our users, which would noticeable reduce total power usage, and might also theoretically prolong the lifetime of the hardware.
+		That said, this method alone is unsuitable to base resource planning around, since it does not give a good estimate of how hard the service will be hit, just if it is more or less than ``usual''. For many services, there is a roof to how many requests the software can handle at the same time, making actual number of accesses important to know with some certainty, if we wish to reliably adjust capacity for the service based on predictions. There are still situations where our model is useful, for example in our data we can see that we do not need more than about half of normal capacity during the night, so we could reduce our server capacity by 50\% and it should not make a difference for our users, which would noticeable reduce total power usage, and might also theoretically prolong the lifetime of the hardware.
+
+		A better result might be achievable by preprocessing the data like both Shuping and Changzhen did in their paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server}, and in the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} by Saripalli et al. By transforming the data into several smaller series based on different algorithms and generating an SVM model for each sub-set, they essentially made it easier for each model to find the correct pattern to predict, and then by combining the results from those models they produced fairly accurate predictions. Our approach, where we expect a single SVM model to predict complicated patterns seems to be too much for a single model to handle.
 
 	\section{Consequences and Significance}
 
