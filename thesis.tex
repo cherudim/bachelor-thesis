@@ -36,6 +36,8 @@
 
 	\tableofcontents
 
+	\listoffigures
+
 	\chapter{Introduction}
 	
 	\section{Background}
@@ -257,21 +259,27 @@
 
 		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the access count-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set.
 
-	\chapter{Conclusion}
+	\chapter{Concluding remarks}
 
-	\section{Summary}
+	\section{Conclusion}
 
 		While we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and usable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be usable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
 
 	\section{Discussion}
 
+	\subsection{General discussion}
+
 		While the predictions made by our model are not applicable for determining the actual number of accesses on the service for a given period of time, it still manages to find out a number of usual things from the dataset. Firstly, it has figured out the general load profile for a day, thereby giving information about when the service is most heavily used. It has also figured out the relation between weekdays, which days that have more accesses, and it can also differentiate between periods of the month, with the week around the 25th (pay day) being predicted higher than others. It did however not manage to predict the increased demand on the 25th itself, which is interesting but would probably have been caught if we had more historical data to train the model with.
 
 		That said, this method alone is unsuitable to base resource planning around, since it does not give a good estimate of how hard the service will be hit, just if it is more or less than ``usual''. For many services, there is a roof to how many requests the software can handle at the same time, making actual number of accesses important to know with some certainty, if we wish to reliably adjust capacity for the service based on predictions. There are still situations where our model is useful, for example in our data we can see that we do not need more than about half of normal capacity during the night, so we could reduce our server capacity by 50\% and it should not make a difference for our users, which would noticeable reduce total power usage, and might also theoretically prolong the lifetime of the hardware.
 
+	\subsection{Relation to previous research}
+
 		A better result might be achievable by preprocessing the data like both Shuping and Changzhen did in their paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server}, and in the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} by Saripalli et al. By transforming the data into several smaller series based on different algorithms and generating an SVM model for each sub-set, they essentially made it easier for each model to find the correct pattern to predict, and then by combining the results from those models they produced fairly accurate predictions. Our approach, where we expect a single SVM model to predict complicated patterns seems to be too much for a single model to handle.
 
 	\section{Consequences and Significance}
+
+	\subsection{Benefits}
 
 		Any aid in predicting load on a service should be of great interest to System Administrators looking to keep their services up and available. By employing a prediction solution like the one we evaluated in this thesis, it is possible to proactively react to recurring load changes, and also to plan resources to keep available. A successful application of this method could more reliably reduce the service capacity according to predicted load, which would help bring costs and power usage down, helping both the service provider and the environment.
 
