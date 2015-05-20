@@ -1,10 +1,10 @@
 Abstract
-	"a timeseries"
+	"a timeseries" - OK (series är både singular och plural)
 
 Figurlista - OK
 
 Problem statement
-	Upprepning "lack of"
+	Upprepning "lack of" - OK (Tog bort "lack of" i problemet, lät det vara i motivationen.)
 
 Results Presentation
 	Referera figur innan den dyker upp i texten
@@ -17,4 +17,4 @@ Conclusion
 	Discussion
 		Underrubrik för diskussionen med tidigare forskning - OK
 
-Spellcheck
+Spellcheck - Done once
