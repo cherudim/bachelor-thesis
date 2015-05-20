@@ -70,7 +70,7 @@
 		
 	\subsection{RapidMiner}
 		
-		RapidMiner is a predictive analytics platform, capable of performing machine learning, data mining, text mining, predictive analytics and business analytics, and comes with an intuitive Graphical User Interface (GUI). It contains over 1500 different operations ready to be used and combined however needed. Defining a process is done with drag and drop in the interface, a process can be built as very simple single operation or as a complex combination of many operations. The time taken to complete an operation can either be just some seconds, if it is a very simple light operation, or it could take hours or even days to complete. With the commercial product you get access to more RAM and may use file types other CSV and Excel, which might speed up your process. An optional extension to RapidMiner is RapidMiner Cloud, with this you may have your processes execute in the Cloud and thus the process will not be limited by the local computer \cite{rapidminerDoc}.
+		RapidMiner is a predictive analytics platform, capable of performing machine learning, data mining, text mining, predictive analytics and business analytics, and comes with an intuitive Graphical User Interface (GUI). It contains over 1500 different operations ready to be used and combined however needed. Defining a process is done with drag and drop in the interface, a process can be built as very simple single operation or as a complex combination of many operations. The time taken to complete an operation can either be just some seconds, if it is a very simple light operation, or it could take hours or even days to complete. With the commercial product you get access to more RAM and may use file types other CSV and Excel, which might speed up your process. An optional extension to RapidMiner is RapidMiner Cloud, with this you may have your processes execute in the Cloud and thus the process will not be limited by the local computer. \cite{rapidminerDoc}
 
 	\section{Core concepts}
 	
@@ -291,9 +291,7 @@
 
 		A better result might be achievable by preprocessing the data like both Shuping and Changzhen did in their paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server}, and in the article ``Load Prediction and Hot Spot Detection Models for Autonomic Cloud Computing'' \cite{saripalli2011load} by Saripalli et al. By transforming the data into several smaller series based on different algorithms and generating an SVM model for each sub-set, they essentially made it easier for each model to find the correct pattern to predict, and then by combining the results from those models they produced fairly accurate predictions. Our approach, where we expect a single SVM model to predict complicated patterns seems to be too much for a single model to handle.
 
-	\section{Consequences and Significance}
-
-	\subsection{Benefits}
+	\subsection{Consequences and Significance}
 
 		Any aid in predicting load on a service should be of great interest to System Administrators looking to keep their services up and available. By employing a prediction solution like the one we evaluated in this thesis, it is possible to pro-actively react to recurring load changes, and also to plan resources to keep available. A successful application of this method could more reliably reduce the service capacity according to predicted load, which would help bring costs and power usage down, helping both the service provider and the environment.
 
