@@ -12,7 +12,7 @@ Results Presentation
 Conclusion 
 	Byt namn till Concluding remarks - OK
 	Summary
-		Bättre kopplad till forskningsfrågan. Svara på frågan först.
+		Bättre kopplad till forskningsfrågan. Svara på frågan först. - OK
 		Byt namn till Conclusion - OK
 	Discussion
 		Underrubrik för diskussionen med tidigare forskning - OK
