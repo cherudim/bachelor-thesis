@@ -18,3 +18,5 @@ Conclusion
 		Underrubrik för diskussionen med tidigare forskning - OK
 
 Spellcheck - Done once
+
+Ta bort tillfälliga påminnelser, till exempel "[reference google AI]"
