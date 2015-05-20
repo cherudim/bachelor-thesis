@@ -46,7 +46,7 @@
 
 		Services are all around us today. Every webpage we use, GPS's in our cars and phones, and with the emerging of the Internet of Things more and more of the things we use today are becoming ``smart''. And it is not just things that become smarter, cities are too. South Korea for example has constructed an entire new city, built from the ground up with networked, computerized systems for water, waste and just about anything you could think of \cite{BBC:2013:Songdo}\cite{Atlantic:2014:Songdo}. 
 
-		The trend points upwards, smart systems and services become more commonplace every day. The increased reliance on these services makes keeping them available at all times more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependant on the service unable to function.
+		The trend points upwards, smart systems and services become more commonplace every day. The increased reliance on these services makes keeping them available at all times more critical than ever. Services are run by servers, and should these go down the service will become unavailable, which will make anything dependent on the service unable to function.
 
 		There are many ways to improve uptime and reliability for services today, but most revolve around adding more servers and performance than you need, so that you can handle load spikes or a machine breaking without the service becoming overloaded or going down entirely.
 
@@ -58,28 +58,28 @@
 
 		Without predictions, what is usually done is to keep spare capacity enough to handle a reasonable load spike, and also survive some capacity loss, usually due to servers failing or being taken out for maintenance. This requires extra investments in either extra virtual instances or server hardware, money that could be better spent elsewhere.
 
-		As the load on a service might follow a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
+		The load on a service might follow a repeatable pattern, for example an e-commerce website would probably be more well-visited on or shortly after a payday, and probably a lot in the afternoon or evening when people get off work. In the cloud hosting scenario, this would mean that the additional instances could be started up in advance and ready to handle the increased load when it hits, instead of being late to the party.
 
 	\subsection{Machine learning}
 
-		Machine learning is the practice of using quantitative data to create models that can be used for predictions and decision-making based on inputted data. It is a subfield of computer science which has evolved from pattern recognition and computational learning theory, and is closely tied to artificial intelligence. In general, machine learning is done by feeding training data through algorithms that can produce models, and then applying these to make predictions and decisions from similar data. 
+		Machine learning is the practice of using example data to create models that can be used for predictions and decision-making based on inputted data. It is a subfield of computer science which has evolved from pattern recognition and computational learning theory, and is closely tied to artificial intelligence. In general, machine learning is done by feeding training data through algorithms that can produce models, and then applying these to make predictions and decisions from similar data.
 
-		Machine learning is practically used for things like spam filters for email \cite{SpamAssassin}, Optical Character Recognition (OCR), search engines [reference google AI] or self-driving cars [cite google car project].
+		Machine learning is used for a wide variety of things, like spam-filters for email \cite{SpamAssassin}, Optical Character Recognition (OCR), search engines \cite{GoogleAI} or self-driving cars \cite{GoogleCar}. The learning can either be supervised, where example data includes the desired output to learn from, unsupervised meaning that the example data does not contain the desired output, but leaves it up to the algorithm to find patterns in the data, or reinforcement learning, where the algorithm has to learn and adapt from the environment it is put in in order to complete certain goals.
 
-		More work needed here.
+		Many companies are working with machine learning to provide smarter services, for example Google's search engine is using user queries to teach itself the meaning of them, in order to provide better results for future searches. It does this by coupling the search term with the selected item in the list of results, and continuously improving its' decision models based on the collected data \cite{GoogleSelfLearningScorer}.
 		
 	\subsection{RapidMiner}
 		
-		RapidMiner is a software suite for machine learning, data mining, text mining, predictive analytics and business analytics, and comes with an intuitive Graphical User Interface (GUI). It contains over 1500 different operations \cite{rapidminerDoc} ready to be used and combined however needed. Defining a process is done with drag and drop in the interface, a process can be built as very simple single operation or as a complex combination of many operations. The time taken to complete an operation can either be just some seconds, if it is a very simple light operation, or it could take hours or even days to complete. With the commercial product you get access to more RAM and may use file types other CSV and Excel, which might speed up your process. An optional extension to RapidMiner is RapidMiner Cloud, with this you may have your processes execute in the Cloud and thus the process will not be limited by the local computer.
+		RapidMiner is a predictive analytics platform, capable of performing machine learning, data mining, text mining, predictive analytics and business analytics, and comes with an intuitive Graphical User Interface (GUI). It contains over 1500 different operations ready to be used and combined however needed. Defining a process is done with drag and drop in the interface, a process can be built as very simple single operation or as a complex combination of many operations. The time taken to complete an operation can either be just some seconds, if it is a very simple light operation, or it could take hours or even days to complete. With the commercial product you get access to more RAM and may use file types other CSV and Excel, which might speed up your process. An optional extension to RapidMiner is RapidMiner Cloud, with this you may have your processes execute in the Cloud and thus the process will not be limited by the local computer \cite{rapidminerDoc}.
 
 	\section{Core concepts}
 	
 	\begin{itemize}
-		\item A \emph{Cluster} is a set of servers that either distribute requests between themselves, or handles failover in case the active server in the cluster disappears.
-		\item The \emph{Internet of Things} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing internet infrastructure.
+		\item A \emph{Cluster} is a set of servers that either distribute requests between themselves, or handles fail-over in case the active server in the cluster disappears.
+		\item The \emph{Internet of Things} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing Internet infrastructure.
 		\item \emph{Load balancing} is a technique where you put your servers behind a load distributing software, which distributes incoming requests between the servers according to a selected algorithm.
 		\item \emph{Machine learning} is the practice of using quantitative data to create models that can be used for predictions and decision-making based on inputted data.
-		\item A \emph{SaaS} is short for Software as a Service, which is a term for cloud based software provided over the internet, for example Facebook or Flickr.
+		\item A \emph{SaaS} is short for Software as a Service, which is a term for cloud based software provided over the Internet, for example Facebook or Flickr.
 		\item A \emph{Server} is a machine (physical or virtual) that can run one or more services.
 		\item A \emph{Service} is a process run by one or more servers, which is used by users (people) or other services.
 		\item A \emph{System Administrator} is a person who work with servers and maintaining uptime for services run by these.
@@ -113,7 +113,7 @@
 
 	\section{Article: Server Load Prediction on Wavelet Packet and Support Vector Regression}
 		
-		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with Support Vector Regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The algorithms' sample rate was 2s. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet or Wavelet packet are good prediction methods, but that one based on Wavelet packet can improve prediction accuracy further. 
+		Shuping and Changzhens' paper ``Server Load Prediction on Wavelet Packet and Support Vector Regression'' \cite{yao2006server} discuss load tracking and combine Wavelet packet theory with Support Vector Regression (SVR) into a prediction algorithm called Wavelet packet-SVR. Firstly, the algorithm decomposes and reconstruct the load time series into several signal branches by Wavelet packet analysis. Secondly, SVR prediction models are constructed respectively to those branches and finally their predicted values are combined into a final load value. The data was collected with one sample every two seconds. Shuping and Changzhens' papers' conclusion is that both prediction models based on Wavelet and Wavelet packet are good prediction methods, but that one based on Wavelet packets can improve prediction accuracy further.
 		
 		One major difference between our thesis and the work of Shuping and Changzhen is that they use existing algorithms and combine them, while we will try to accomplish a result with machine learning software. Another difference is that their sample rate is much more frequent than ours, with one sample every two seconds compared to one every minute.
 	
@@ -135,11 +135,11 @@
 
 	\subsubsection{Chosen research strategy}
 
-		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect \textit{empirical data} from this service in its' natural setting, and then produce our results by processing this data through a machine learning software, to see if it can detect patterns from the historical data, and from that make predictions as to how the load would be in the future at given times.
+		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect \textit{empirical data} from this service in its' natural setting and then produce our results by processing this data through a machine learning software to see if it can detect patterns from the historical data. From the produced model we will make predictions as to how the load would be in the future at given times.
 
 	\subsubsection{Alternative research strategies}
 
-		Instead of doing a case study, a broader \textit{survey} \cite[p. 11]{denscombe2010good} might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfil, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
+		Instead of doing a case study, a broader \textit{survey} \cite[p. 11]{denscombe2010good} might have been a better way to see if our research would be generally applicable or if it is just relevant for some specific cases. However, to be allowed to collect this kind of data from any service big enough to generate enough data to be of use to us, there are usually all kinds of legal requirements to fulfill, and since we already have access to a service of appropriate size we have chosen to focus on that instead.
 
 		Instead of looking at a live, ``real-world'' service, we could perform \textit{experiments} \cite[p. 65]{denscombe2010good} where we set up a service and produce artificial load on it. While this approach could be used to ``insert'' patterns and then see if the machine learning software could detect them, the data would be too refined and controlled, and therefore results produced by this might not reflect the actual feasibility of load prediction on ``real-world'' services.
 
@@ -147,19 +147,19 @@
 
 	\subsubsection{Chosen data collection method}
 
-		In the data collection phase, we will collect \textit{quantitative data} \cite[p. 241]{denscombe2010good} by parsing \textit{documented} \cite[p. 216]{denscombe2010good} access logs from the services web servers, and formatting the extracted data in \textit{nominal form} \cite[p. 243]{denscombe2010good}, categorized by access time. We have decided to keep a rate of one sample per minute, in order to keep dataset sizes at a reasonable level while retaining the ability to make fine-grained predictions from the data.
+		In the data collection phase, we will collect \textit{quantitative data} \cite[p. 241]{denscombe2010good} by parsing \textit{documented} \cite[p. 216]{denscombe2010good} access logs from the services web servers, and formatting the extracted data in \textit{nominal form} \cite[p. 243]{denscombe2010good} categorized by access time. We have decided to keep a rate of one sample per minute in order to keep dataset sizes at a reasonable level while retaining the ability to make fine-grained predictions from the data.
 
 	\subsubsection{Alternative data collection methods}
 
 		Our initial thought was to use an \textit{observation} \cite[p. 196]{denscombe2010good} approach to collect load data from the servers, but as we discovered that we had several months worth of access logs documented on each server, we chose to use those instead in order to get as much historical data as possible. If we would have the need to collect more than the HTTP load data, we would be forced to use observation instead, since only HTTP accesses are stored in the documented data available.
 
-		Both \textit{questionnaires} \cite[p. 155]{denscombe2010good} and \textit{interviews} \cite[p. 172]{denscombe2010good} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services, but rather the actual resource measures for the service selected.
+		Both \textit{questionnaires} \cite[p. 155]{denscombe2010good} and \textit{interviews} \cite[p. 172]{denscombe2010good} are not applicable to this type of research, since we are not interested in the opinions and experiences of people managing the services but rather the actual resource measures for the service selected.
 
 	\subsection{Data processing}
 
 	\subsubsection{Chosen data processing method}
 
-		When the data collection has ended, we will process the quantitative data through a machine learning tool in order to see if it can produce a prediction model from the data set. We will use a software called RapidMiner, recommended to us by Henrik Boström, professor at DSV, for this step. The data will be split up into two sets; \textit{training} and \textit{testing}. The training set will be used to produce and calibrate the model, and if a relevant model is produced the testing set will be used in the next step to test the accuracy of the model. 
+		When the data collection has ended, we will process the quantitative data through a machine learning tool in order to see if it can produce a prediction model from the data set. We will use a software called RapidMiner, recommended to us by Henrik Boström (a professor at DSV) for this step. The data will be split up into two sets; \textit{training} and \textit{testing}. The training set will be used to produce and calibrate the model, and if a relevant model is produced the testing set will be used in the next step to test the accuracy of the model. 
 
 	\subsubsection{Alternative data processing methods}
 
@@ -173,7 +173,7 @@
 
 	\subsubsection{Privacy and discrimination}
 
-		Data collection is often met with scepticism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
+		Data collection is often met with skepticism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
 
 	\subsubsection{Environmental}
 
@@ -189,13 +189,13 @@
 
 		The first phase of our research is to collect HTTP load data from the servers running the service being studied. To do this, we will construct a small script that reads each access log-file, parses each line and outputs the processed data into a comma-separated file, containing information about the time of the occurrence and how many accesses that were made. A number of values derived form the timestamp will also be included, for instance the day of the week and month, minute, hour and period of the day (morning, forenoon, afternoon, evening, night).
 
-		Our parser script is included as Appendix A. It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. It is created in such a way that it can be run iteratively, adding data to the output file each run without jeopardizing previously collected data.
+		Our parser script is included as Appendix A. It is run on each server to read and parse all files matching a given pattern, and output the collected data to a file. In order to make it more dynamic, we made it so that it takes a path and a filename pattern as command line arguments, so that we can chose to extract information from a subset of logs if needed for initial testing.
 
-		We have access to about three months worth of access logs, and will parse all of these to get a sizeable data set for processing.
+		We have access to a bit over two months worth of access logs, and will parse all of these to get a sizable data set for processing.
 
 	\subsection{Data processing}
 
-		Our training data will be processed with RapidMiner to create a classification model by running it through an \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications (see figure \ref{fig:svmScatterplot}). The reason for choosing SVM over other classification algorithms is due to SVMs' ability to handle high dimensional data, and general good performance \cite[p. 28]{SupportVectorMachineIntroduction}. 
+		Our training data will be processed with RapidMiner to create a classification model by running it through a \textit{Support Vector Machine} (SVM for short) algorithm. SVM is a binary linear classifier, which works by dividing the dataset into two classes, plots them as points in a multi-dimensional space, and then finding a way to divide them by plotting a hyper-plane (a line in 2D space, a plane in 3D space) that gives as much gap as possible between the two classifications (see figure \ref{fig:svmScatterplot}). The reason for choosing SVM over other classification algorithms is due to SVMs' ability to handle high dimensional data, and general good performance \cite[p. 28]{SupportVectorMachineIntroduction}. 
 
 		\begin{figure}[h!]
 			\centering
@@ -204,7 +204,7 @@
 			\label{fig:svmScatterplot}
 		\end{figure}
 
-		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM has two ways of solving this, first by applying a soft margin which makes a tradeoff where it allows a small number of misclassification in order to improve generability and computational efficiency \cite[p. 12]{SupportVectorMachineIntroduction}, and secondly by projecting the data points in higher dimension space in order to improve the separability of the points. The second method makes use of kernel functions to keep computational requirements down, which are pre-defined functions that are used to substitute the actual dot product with a representation for another dimensional space \cite[p. 17]{SupportVectorMachineIntroduction}. 
+		It is not unusual that data passed to a linear classifier is inseparable, meaning that there is no way to separate the two classifications from each other with a hyper-plane. SVM has two ways of solving this, first by applying a soft margin which makes a trade-off where it allows a small number of misclassification in order to improve generability and computational efficiency \cite[p. 12]{SupportVectorMachineIntroduction}, and secondly by projecting the data points in higher dimension space in order to improve the separability of the points. The second method makes use of kernel functions to keep computational requirements down, which are pre-defined functions that are used to substitute the actual dot product with a representation for another dimensional space \cite[p. 17]{SupportVectorMachineIntroduction}. 
 
 		There are several kernel functions available for SVM in RapidMiner, and it is crucial in picking a good one to get the best predictions out of it. We have chosen to use a \textit{Gaussian Combination} function, which has a very low rate of estimation and approximation errors \cite{Quora:2012:GaussianKernel}, but in return requires more computational resources than simpler kernels.
 
@@ -213,7 +213,7 @@
 		\begin{figure}[h!]
 			\centering
 			\includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{rapidminer_dataset.png}
-			\caption{A screenshot of the formatted data given to RapidMiner}
+			\caption{A screenshot of the dataset as imported to RapidMiner}
 			\label{fig:rapidminerDataset}
 		\end{figure}
 
@@ -261,13 +261,23 @@
 
 		The shape of the prediction for a day can roughly be described as starting each day at a low load and then gradually rise until around midday, after midday the load is quite constant to somewhere around late afternoon or early evening where the load once again rises, this time much faster, only to plummet at the end of the day and restart the cycle.
 
-		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the access count-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set.
+		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the access count-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set (See figure \ref{fig:predictionValidity}).
+
+		\begin{figure}[h!]
+			\centering
+			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_validity_1.png}
+			\includegraphics[width=0.48\textwidth,height=0.48\textheight,keepaspectratio]{prediction_validity_2.png}
+			\caption{The same time interval, one with actual values and one with randomized, to test the independence of the predictions}
+			\label{fig:predictionValidity}
+		\end{figure}
 
 	\chapter{Concluding remarks}
 
 	\section{Conclusion}
 
-		The result of thesis leaves us with the answer ``no'' to the question ``is it possible to predict future load on a service by analysing its' historical load data with machine learning software?'', our solution is not suitable for accurately predicting future load on a service. While we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and usable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be usable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
+		The result of thesis leaves us with the answer ``no'' to the question ``is it possible to predict future load on a service by analysing its' historical load data with machine learning software?'', our solution is not suitable for accurately predicting future load on a service. 
+
+		However, while we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and usable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be usable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
 
 	\section{Discussion}
 
@@ -285,7 +295,7 @@
 
 	\subsection{Benefits}
 
-		Any aid in predicting load on a service should be of great interest to System Administrators looking to keep their services up and available. By employing a prediction solution like the one we evaluated in this thesis, it is possible to proactively react to recurring load changes, and also to plan resources to keep available. A successful application of this method could more reliably reduce the service capacity according to predicted load, which would help bring costs and power usage down, helping both the service provider and the environment.
+		Any aid in predicting load on a service should be of great interest to System Administrators looking to keep their services up and available. By employing a prediction solution like the one we evaluated in this thesis, it is possible to pro-actively react to recurring load changes, and also to plan resources to keep available. A successful application of this method could more reliably reduce the service capacity according to predicted load, which would help bring costs and power usage down, helping both the service provider and the environment.
 
 		It should be noted that this method is not suitable as the sole source for planning resources, since there are other reasons for load changes than just normal usage. Services are under the constant threat of cyberattacks like Denial of Service (DoS or DDoS, which is a distributed version of DoS), which are performed by sending a high amount of requests to the service with the goal to disrupt the availability of it, either by flooding the service software or the connection to it. These events are better handled by intrusion detection software, which works by monitoring select resources and blacklisting clients based on set criteria.
 
