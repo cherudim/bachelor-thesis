@@ -1,0 +1,20 @@
+Abstract
+	"a timeseries"
+
+Figurlista - OK
+
+Problem statement
+	Upprepning "lack of"
+
+Results Presentation
+	Referera figur innan den dyker upp i texten
+
+Conclusion 
+	Byt namn till Concluding remarks - OK
+	Summary
+		Bättre kopplad till forskningsfrågan. Svara på frågan först.
+		Byt namn till Conclusion - OK
+	Discussion
+		Underrubrik för diskussionen med tidigare forskning - OK
+
+Spellcheck
