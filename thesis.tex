@@ -66,7 +66,7 @@
 
 		Machine learning is used for a wide variety of things, like spam-filters for email \cite{SpamAssassin}, Optical Character Recognition (OCR), search engines \cite{GoogleAI} or self-driving cars \cite{GoogleCar}. The learning can either be supervised, where example data includes the desired output to learn from, unsupervised meaning that the example data does not contain the desired output, but leaves it up to the algorithm to find patterns in the data, or reinforcement learning, where the algorithm has to learn and adapt from the environment it is put in in order to complete certain goals.
 
-		Many companies are working with machine learning to provide smarter services, for example Google's search engine is using user queries to teach itself the meaning of them, in order to provide better results for future searches. It does this by coupling the search term with the selected item in the list of results, and continuously improving its' decision models based on the collected data \cite{GoogleSelfLearningScorer}.
+		Many companies are working with machine learning to provide smarter services, for example Google's search engine is using user queries to teach itself the meaning of them, in order to provide better results for future searches. It does this by coupling the search term with the selected item in the list of results, and continuously improving its decision models based on the collected data \cite{GoogleSelfLearningScorer}.
 		
 	\subsection{RapidMiner}
 		
@@ -83,17 +83,18 @@
 		\item A \emph{Server} is a machine (physical or virtual) that can run one or more services.
 		\item A \emph{Service} is a process run by one or more servers, which is used by users (people) or other services.
 		\item A \emph{System Administrator} is a person who work with servers and maintaining uptime for services run by these.
+		\item \emph{Load} on a service is defined by how much of its resources are in use. More of the available resources will be used for each active access or process it have to run.
 	\end{itemize}
 
 	\section{Problem statement}
 
-		The problem this thesis addresses is prediction of load on services.
+		The problem this thesis addresses is \textit{prediction of load on services}.
 
 		This is motivated by the fact that, as shown in the introduction, predicting load is a difficult task, and there is a lack of tools to help out with the predictions.
 
 	\section{Research question}
 
-		The research question this thesis aim to answer is: is it possible to predict future load on a service by analysing its' historical load data with machine learning software?
+		The research question this thesis aim to answer is: is it possible to predict future load on a service by analysing its historical load data with machine learning software?
 
 	\section{Expectations}
 
@@ -105,6 +106,10 @@
 
 	\chapter{Scientific base}
 
+	\section{Area of contribution}
+		
+		The area within Computer science that this thesis and following articles contribute to is Data mining, data on load is mined and used to create a prediction.
+	
 	\section{Article: Load prediction models in web-based systems}
 	
 		Andreolini and Casolaris' paper ``Load prediction models in web-based systems'' \cite{andreolini2006load} addresses the issue of future resource load under real-time constraints. Their method to accomplish this is to first create a load-tracker to measure the resource load on a server by analysing the resource measures and filtering out the extra noises ``presented by a sequence of uncorrelated resource measures''. After this the data is run through a load prediction algorithm which creates, during run-time, a prediction of the load the server will be subjected to.
@@ -135,7 +140,7 @@
 
 	\subsubsection{Chosen research strategy}
 
-		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect empirical data from this service in its' natural setting and then produce our results by processing this data through a machine learning software to see if it can detect patterns from the historical data. From the produced model we will make predictions as to how the load would be in the future at given times.
+		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect empirical data from this service in its natural setting and then produce our results by processing this data through a machine learning software to see if it can detect patterns from the historical data. From the produced model we will make predictions as to how the load would be in the future at given times.
 
 	\subsubsection{Alternative research strategies}
 
@@ -173,7 +178,8 @@
 
 	\subsubsection{Privacy and discrimination}
 
-		Data collection is often met with skepticism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination.
+		Data collection is often met with skepticism, not least from net neutrality and privacy activists. However, the data we will collect will in no way be traceable to any individual, since the only data we save is a timestamp and number of accesses for every period, and discard all other information. That means we have no idea about what IP was used, browser (user agent) or even what part of the site that was accessed. This also means that we can not discriminate or filter any data based on for example location or technologies used while accessing the service, since we do not have that information available anymore. So, by stripping the data down to a bare minimum, we eliminate both the privacy issues and remove any chance of discrimination. 
+		It should be noted that the original access logs do contain traceable information on each access, but as these logs will only be accessed by the parser this information will remain concealed.
 
 	\subsubsection{Environmental}
 
@@ -208,7 +214,7 @@
 
 		There are several kernel functions available for SVM in RapidMiner, and it is crucial in picking a good one to get the best predictions out of it. We have chosen to use a \textit{Gaussian Combination} function, which has a very low rate of estimation and approximation errors \cite{Quora:2012:GaussianKernel}, but in return requires more computational resources than simpler kernels.
 
-		Our data is not binary classifiable, since each different access value is its' own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targeted class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
+		Our data is not binary classifiable, since each different access value is its own class. This kind of classification is called a \textit{multiclass classification}, and RapidMiner solves this by using a technique called \textit{one-vs-rest}. This means that it will create an SVM model for each class, and treat all other classes as the opposite of the targeted class. By combining the generated models, it can make advanced predictions on new data into (theoretically) any number of classes.
 
 		\begin{figure}[h!]
 			\centering
@@ -273,7 +279,7 @@
 
 	\section{Conclusion}
 
-		The result of thesis leaves us with the answer ``no'' to the question ``is it possible to predict future load on a service by analysing its' historical load data with machine learning software?'', our solution is not suitable for accurately predicting future load on a service. 
+		The result of thesis leaves us with the answer ``no'' to the question ``is it possible to predict future load on a service by analysing its historical load data with machine learning software?'', our solution is not suitable for accurately predicting future load on a service. 
 
 		However, while we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and usable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be usable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
 
