@@ -1,0 +1,71 @@
+Abstract
+
+* All good!
+
+Introduction
+
+* What is load? ... Baby don't hurt me ... - Lägg i core concept
+
+Problem
+
+* The problem of the thesis is... - Förtydliga att detta är problemet, kursivt
+* "Is about prediction of load on"
+
+Research Question
+
+* Well motivated, is gooooood
+
+Scientific base
+
+* Why were these works chosen?
+* Which area are we writing in? - Data mining? Immersive networking?
+
+* More comparisons rather than discussion about why what we'll do is needed
+
+Method
+
+* Case study - Why, needs more motivation.
+* Sub-sub-sections for alternative methods - Survey, Experiments
+
+* Motivate more and how we'll use it. Describe each method and then explain why we've chosen the method
+
+Application
+
+* Reliability: Application is well described and gives a good picture of how we conducted the research, which increases reliability. Might be good to use to push the thesises reliability and validity in later sections.
+* In-depth data analysis discussion
+
+Results
+
+* Clear, well-described
+* Explain and relate to the question. Explain why these results aren't sufficient to positively answer our question.
+
+Conclusion & Discussion
+
+* More explicit why we didn't reach a positive conclusin to our question
+
+Language
+
+* Professional languange
+* its'?
+* Add another section to results?
+
+Argumentation
+
+* Fill out argumentation in method for higher grade
+
+References
+
+* 
+
+Originality and significance
+
+* 
+
+Mixed stuffs
+
+* Ethical - Method
+	* Anonymousity - Logs are not anonymous
+* Method
+	* More description and motivation for chosen methods, how handle drawbacks
+* Application
+	* Why case study? Describe our service in more detail.
