@@ -17,21 +17,21 @@ Research Question
 
 Scientific base
 
-* Why were these works chosen?
+* Why were these works chosen? - OK ish
 * Which area are we writing in? - Data mining? Immersive networking? - Kinda ok (added a section to scientific base.)
 
 * More comparisons rather than discussion about why what we'll do is needed.
 
 Method
 
-* Case study - Why, needs more motivation.
+* Case study - Why, needs more motivation. - OK (Added a sentence.)
 * Sub-sub-sections for alternative methods. - Survey, Experiments - OK (Decided not to use subsubsubsection as it is not used anywhere else.)
 
 * Motivate more and how we'll use it. Describe each method and then explain why we've chosen the method.
 
 Application
 
-* Reliability: Application is well described and gives a good picture of how we conducted the research, which increases reliability. Might be good to use to push the thesises reliability and validity in later sections.
+* Reliability: Application is well described and gives a good picture of how we conducted the research, which increases reliability. Might be good to use to push the thesises reliability and validity in later sections. - OK (Added a new section to discussion.)
 * In-depth data analysis discussion.
 
 Results

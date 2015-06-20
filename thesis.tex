@@ -108,7 +108,7 @@
 
 	\section{Area of contribution}
 		
-		The area within Computer science that this thesis and following articles contribute to is Data mining, data on load is mined and used to create a prediction.
+		The area within Computer science that this thesis and following articles contribute to is Data mining, data on load is mined and used to create a prediction. As the subject is quite specific, we have only found three articles of interest.
 	
 	\section{Article: Load prediction models in web-based systems}
 	
@@ -140,7 +140,8 @@
 
 	\subsubsection{Chosen research strategy}
 
-		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service to collect and analyse data from. We will monitor and collect empirical data from this service in its natural setting and then produce our results by processing this data through a machine learning software to see if it can detect patterns from the historical data. From the produced model we will make predictions as to how the load would be in the future at given times.
+		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service, at a single Swedish webstore company, to collect and analyse data from. We will monitor and collect empirical data from this service in its natural setting and then produce our results by processing this data through a machine learning software to see if it can detect patterns from the historical data. From the produced model we will make predictions as to how the load would be in the future at given times. 
+		As we will only use one machine learning software, without evaluating any other, only fetch data from a single company and only look at a single service at this company a case study were deemed the most fitting for this thesis.
 
 	\subsubsection{Alternative research strategies}
 
@@ -305,6 +306,10 @@
 
 		We can not identify any ethical or social consequences from this study. The data used to produce predictions is completely anonymous, only containing information about the time and number of accesses, leaving no clue as to who or where from the accesses were made. The only consequence we can identify is a positive one, where energy could be conserved by turning off unnecessary capacity during low hours, which in turn would lead to less wear on the environment.
 
+	\subsection{Reliability and validity}
+	
+		As all data formatting and every process used in this thesis are described both in text and pictures, the reliability and validity of this thesis result are assured. Anyone could reproduce this thesis work and get a similar result to ours, but with the load trend for the service they chose as input.
+	
 	\section{Further studies}
 
 		There are several other resources that would be interesting to predict for a real-world scenario besides HTTP load. CPU load, memory usage, network speed and several other factors all play a part in the accessibility of a service. To make better sense of the values collected, it would be beneficial to also collect information about the performance of the service, for example on the case of an e-commerce platform, sales would be a good value to compare against, and also if there has been any new product releases or other events which could explain ``irregular'' load spikes.
