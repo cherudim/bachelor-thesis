@@ -20,7 +20,7 @@ Scientific base
 * Why were these works chosen? - OK ish
 * Which area are we writing in? - Data mining? Immersive networking? - Kinda ok (added a section to scientific base.)
 
-* More comparisons rather than discussion about why what we'll do is needed.
+* More comparisons rather than discussion about why what we'll do is needed. - OK
 
 Method
 
