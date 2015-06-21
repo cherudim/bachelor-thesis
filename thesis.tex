@@ -77,13 +77,13 @@
 	\begin{itemize}
 		\item A \emph{Cluster} is a set of servers that either distribute requests between themselves, or handles fail-over in case the active server in the cluster disappears.
 		\item The \emph{Internet of Things} is a network of physical objects (things), achieved by embedding them with software and sensors, and enabling them to communicate over existing Internet infrastructure.
+		\item \emph{Load} on a service is defined by how much of its resources are in use. More of the available resources will be used for each active access or process it have to run.
 		\item \emph{Load balancing} is a technique where you put your servers behind a load distributing software, which distributes incoming requests between the servers according to a selected algorithm.
 		\item \emph{Machine learning} is the practice of using quantitative data to create models that can be used for predictions and decision-making based on inputted data.
 		\item A \emph{SaaS} is short for Software as a Service, which is a term for cloud based software provided over the Internet, for example Facebook or Flickr.
 		\item A \emph{Server} is a machine (physical or virtual) that can run one or more services.
 		\item A \emph{Service} is a process run by one or more servers, which is used by users (people) or other services.
 		\item A \emph{System Administrator} is a person who work with servers and maintaining uptime for services run by these.
-		\item \emph{Load} on a service is defined by how much of its resources are in use. More of the available resources will be used for each active access or process it have to run.
 	\end{itemize}
 
 	\section{Problem statement}
@@ -140,8 +140,9 @@
 
 	\subsubsection{Chosen research strategy}
 
-		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service, at a single Swedish webstore company, to collect and analyse data from. We will monitor and collect empirical data from this service in its natural setting and then produce our results by processing this data through a machine learning software to see if it can detect patterns from the historical data. From the produced model we will make predictions as to how the load would be in the future at given times. 
-		As we will only use one machine learning software, without evaluating any other, only fetch data from a single company and only look at a single service at this company a case study were deemed the most fitting for this thesis.
+		For this thesis we will perform a \textit{case study} \cite[p. 52]{denscombe2010good}, in the sense that we will focus on a single service (a Swedish e-commerce website) to collect and analyse data from. We will monitor and collect empirical data from this service in its natural setting and then produce our results by processing this data through a machine learning software to see if it can detect patterns from the historical data. From the produced model we will make predictions as to how the load would be in the future at given times. 
+		The main motivation for choosing this strategy is the fact that we have access to a sufficiently large service to collect data from, thereby giving us more time to focus on the processing and analysis of the data, rather than spending time on finding or producing data. 
+		One drawback of a case study for our research is that our results might not be applicable for services in other areas, or even other e-commerce services, but since we want to find out if it is possible to predict future load at all this is not a big issue at this stage. Further studies might want to use multi-case studies to see if different types of services can be more easily predicted.
 
 	\subsubsection{Alternative research strategies}
 
@@ -262,11 +263,11 @@
 
 		Figure \ref{fig:predictionOverview} shows the testing dataset with the predictions projected in front of the actual values (label), and figure \ref{fig:predictionZoomed} is zoomed in on an interval of roughly three days to better show the predictions versus actual values. As the figure shows the predictions are almost identical in shape for each day, but varies in heights depending on weekday and day of month, suggesting that the model has picked up on the differences in traffic for different periods of the week and month.
 
-		The shape for a day roughly adds up to the actual shape, but the predictions are much less exaggerated than the real values, making them unsuitable as estimates on actual load, but might be useful for determining relations between different periods. 
+		The shape for a day roughly adds up to the actual shape, but the predictions are much less exaggerated than the real values, making them unsuitable as estimates on actual load, but might be useful for determining relations between different periods. This essentially means that we will get a negative answer for our research question, but we can still extract some information that might be of use when planning resources on a broader scale, since the model successfully detects things like weekly and monthly cycles, and also manages to produce a rough view of how hard the service is hit over the course of a day.
 
 		The shape of the prediction for a day can roughly be described as starting each day at a low load and then gradually rise until around midday, after midday the load is quite constant to somewhere around late afternoon or early evening where the load once again rises, this time much faster, only to plummet at the end of the day and restart the cycle.
 
-		We have validated the independence of the predictions by running the same interval through the model, but with different numbers in the access count-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set (See figure \ref{fig:predictionValidity}).
+		We have verified the independence of the predictions by running the same interval through the model, but with different numbers in the access count-field. One with the proper values, one with all zeros and one with randomized values, and the predictions turned out the same for each set (See figure \ref{fig:predictionValidity}).
 
 		\begin{figure}[h!]
 			\centering
@@ -280,7 +281,7 @@
 
 	\section{Conclusion}
 
-		The result of thesis leaves us with the answer ``no'' to the question ``is it possible to predict future load on a service by analysing its historical load data with machine learning software?'', our solution is not suitable for accurately predicting future load on a service. 
+		The result of thesis leaves us with the answer ``no'' to the question ``is it possible to predict future load on a service by analysing its historical load data with machine learning software?'', our solution is not suitable for accurately predicting future load on a service. The predicted values are simply too far apart from their real-world counterparts to be relied on as accurate predictions.
 
 		However, while we were not able to predict the actual future load on our service using RapidMiner, we did get some interesting and usable data from the analysis, like the general load profile for a day and the load level for different periods of the month. This data could be usable in planning resources for daily and monthly cycles, but are inaccurate enough that a great deal of capacity above the predicted values should be kept to ensure the service not struggling to respond to requests.
 
@@ -308,7 +309,7 @@
 
 	\subsection{Reliability and validity}
 	
-		As all data formatting and every process used in this thesis are described both in text and pictures, the reliability and validity of this thesis result are assured. Anyone could reproduce this thesis work and get a similar result to ours, but with the load trend for the service they chose as input.
+		Since each step of the process is thoroughly documented in the Application section of this thesis, the reliability and validity of the research and result is assured. Our parser-script is attached as Appendix A and RapidMiner is available for free, making it possible for anyone that has access to, or can produce, data in a format that our parser understands to reproduce our research, and thereby verify our findings on their own.
 	
 	\section{Further studies}
 
